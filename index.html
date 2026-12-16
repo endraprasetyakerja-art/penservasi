@@ -152,28 +152,50 @@
 
   // ================== HELPER TANGGAL ==================
   // Format tanggal "2020-09-12" -> "12 September 2020" (tanpa zona waktu, aman dari geser tanggal)
-  function formatTanggal(tglStr) {
-    if (!tglStr) return '';
-    const [y, m, d] = tglStr.split('-').map(Number);
-    return `${d} ${BULAN[m - 1]} ${y}`;
-  }
+  // Normalisasi: anggap null, kosong, "-", atau "EMPTY" sebagai kosong
+function bersih(v) {
+  if (v === null || v === undefined) return '';
+  const t = String(v).trim();
+  return (t === '' || t === '-' || t.toUpperCase() === 'EMPTY') ? '' : t;
+}
 
-  // Hitung usia dalam format "X tahun Y bulan" dari tanggal lahir
-  function hitungUsia(tglStr) {
-    if (!tglStr) return '';
-    const [y, m, d] = tglStr.split('-').map(Number);
-    const now = new Date();
-    let tahun = now.getFullYear() - y;
-    let bulan = (now.getMonth() + 1) - m;
-    if (now.getDate() < d) bulan--;
-    if (bulan < 0) { tahun--; bulan += 12; }
-    return `${tahun} tahun ${bulan} bulan`;
-  }
+// Ambil bagian tanggal "YYYY-MM-DD" dari string apa pun (termasuk "2020-09-12T00:00:00")
+function parseTanggal(v) {
+  const t = bersih(v);
+  const m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!m) return null;
+  return { y: +m[1], m: +m[2], d: +m[3] };
+}
 
-  function formatTTL(s) {
-    return [s.tempat_lahir_siswa, formatTanggal(s.tanggal_lahir_siswa)].filter(Boolean).join(', ');
-  }
+function formatTanggal(v) {
+  const p = parseTanggal(v);
+  return p ? `${p.d} ${BULAN[p.m - 1]} ${p.y}` : '';
+}
 
+function hitungUsia(v) {
+  const p = parseTanggal(v);
+  if (!p) return '';
+  const now = new Date();
+  let tahun = now.getFullYear() - p.y;
+  let bulan = (now.getMonth() + 1) - p.m;
+  if (now.getDate() < p.d) bulan--;
+  if (bulan < 0) { tahun--; bulan += 12; }
+  if (tahun < 0) return '';
+  return `${tahun} tahun ${bulan} bulan`;
+}
+
+function formatTTL(s) {
+  return [bersih(s.tempat_lahir_siswa), formatTanggal(s.tanggal_lahir_siswa)]
+    .filter(Boolean).join(', ');
+}
+
+function isiSiswa(noDaftar) {
+  const s = siswaList.find(x => String(x.no_pendaftaran).trim() === noDaftar);
+  document.getElementById('namaSiswa').value = s ? bersih(s.nama_lengkap_siswa) : '';
+  document.getElementById('ttl').value = s ? formatTTL(s) : '';
+  document.getElementById('usia').value = s ? hitungUsia(s.tanggal_lahir_siswa) : '';
+  document.getElementById('jenisKelamin').value = s ? bersih(s.jenis_kelamin) : '';
+}
   // ================== DATA SISWA ==================
   async function loadSiswa() {
     const { data, error } = await sb
