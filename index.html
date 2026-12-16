@@ -77,163 +77,182 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 
   <script>
-    // ================== KONFIGURASI ==================
-    const SUPABASE_URL = 'https://esrwgdvxzpazhvvdcwgn.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_9KpF5rSYL5W21ZSQnLhaQw_QR6fcJJ8'; // ⚠️ SESUAIKAN
+  // ================== KONFIGURASI ==================
+  const SUPABASE_URL = 'https://esrwgdvxzpazhvvdcwgn.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_9KpF5rSYL5W21ZSQnLhaQw_QR6fcJJ8'; // ⚠️ SESUAIKAN (Project Settings → API → anon public)
 
-    // ⚠️ SESUAIKAN: daftar nama penguji
-    const PENGUJI = [
-      'Muqorrobin, S.Pd.',
+  // ⚠️ SESUAIKAN: daftar nama penguji
+  const PENGUJI = [
+    'Muqorrobin, S.Pd.I.',
   'Suharman, S.Pd.I',
   'Ali Wahyudin, S.Pd.I',
-  'Haryono, S.Pd',
-  'Muhammad Arifin, S.Pd',
-  'Daffa Arifian Zaky, S.Pd',
-  'Nia Zahrotun Niam, S.Pd.',
-  'Novitasari, S.Sos',
+  'Haryono, S.Pd.',
+  'Muhammad Arifin, S.Pd.',
+  'Daffa Arifian Zaky, S.Pd.',
+  'Nia Zahrotun Niam.',
+  'Novitasari, S.Sos.',
   'Dewi Nur Malasari',
   'Haura Nurul Firdaus',
   'Titik Retno Palupi, A.Md.',
   "'Aisyah",
   'Dwi Mei Supianti, S.Pd.',
   'Erni Fasichah, S.Pd.'
-    ];
+  ];
 
-    // Rubrik penilaian. "col" = nama kolom di tabel hasil_observasi (tanpa prefix skor_/ket_)
-    const ASPEK = [
-      { key: 'huruf', no: 7, nama: 'Mengenal Abjad', col: 'abjad', opsi: [
-          ['25', '5 Vokal'], ['50', '5 Konsonan'], ['75', 'Susun Nama'], ['100', 'Susun 3 Kata'] ] },
-      { key: 'bilangan', no: 8, nama: 'Mengenal Bilangan', col: 'bilangan', opsi: [
-          ['25', 'Jodoh 3'], ['50', 'Jodoh 5'], ['75', 'Jodoh 8'], ['100', 'Jodoh 10'] ] },
-      { key: 'motorikKasar', no: 9, nama: 'Motorik Kasar', col: 'motorik_kasar', opsi: [
-          ['25', '1 Indikator'], ['50', '2 Indikator'], ['75', '3 Indikator'], ['100', '4 Indikator'] ] },
-      { key: 'motorikHalus', no: 10, nama: 'Motorik Halus', col: 'motorik_halus', opsi: [
-          ['25', '1 Indikator'], ['50', '2 Indikator'], ['75', '3 Indikator'], ['100', '4 Indikator'] ] },
-      { key: 'bacaArab', no: 11, nama: 'Tes Baca Arab', col: 'baca_arab', opsi: [
-          ['25', 'Teks 1 Dibantu'], ['50', 'Teks 1&2 Terbata'], ['75', 'Teks 1&2 Lancar'], ['100', 'Teks 1,2,3 Lancar'] ] },
-      { key: 'hafalan', no: 12, nama: "Hafalan Al-Qur'an", col: 'hafalan', opsi: [
-          ['25', 'An-Naas s/d Al-‘Ashr'], ['50', 'At-Takaatsur s/d Al-Insyirah'],
-          ['75', 'Adh-Dhuhaa s/d Al-Buruuj'], ['100', 'Al-Insyiqaaq s/d An-Naba’'] ] }
-    ];
+  // Rubrik penilaian. "col" = akhiran kolom di tabel hasil_observasi (skor_<col> & ket_<col>)
+  const ASPEK = [
+    { key: 'huruf', no: 7, nama: 'Mengenal Abjad', col: 'abjad', opsi: [
+        ['25', '5 Vokal'], ['50', '5 Konsonan'], ['75', 'Susun Nama'], ['100', 'Susun 3 Kata'] ] },
+    { key: 'bilangan', no: 8, nama: 'Mengenal Bilangan', col: 'bilangan', opsi: [
+        ['25', 'Jodoh 3'], ['50', 'Jodoh 5'], ['75', 'Jodoh 8'], ['100', 'Jodoh 10'] ] },
+    { key: 'motorikKasar', no: 9, nama: 'Motorik Kasar', col: 'motorik_kasar', opsi: [
+        ['25', '1 Indikator'], ['50', '2 Indikator'], ['75', '3 Indikator'], ['100', '4 Indikator'] ] },
+    { key: 'motorikHalus', no: 10, nama: 'Motorik Halus', col: 'motorik_halus', opsi: [
+        ['25', '1 Indikator'], ['50', '2 Indikator'], ['75', '3 Indikator'], ['100', '4 Indikator'] ] },
+    { key: 'bacaArab', no: 11, nama: 'Tes Baca Arab', col: 'baca_arab', opsi: [
+        ['25', 'Teks 1 Dibantu'], ['50', 'Teks 1&2 Terbata'], ['75', 'Teks 1&2 Lancar'], ['100', 'Teks 1,2,3 Lancar'] ] },
+    { key: 'hafalan', no: 12, nama: "Hafalan Al-Qur'an", col: 'hafalan', opsi: [
+        ['25', 'An-Naas s/d Al-‘Ashr'], ['50', 'At-Takaatsur s/d Al-Insyirah'],
+        ['75', 'Adh-Dhuhaa s/d Al-Buruuj'], ['100', 'Al-Insyiqaaq s/d An-Naba’'] ] }
+  ];
 
-    // ================== INISIALISASI ==================
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const form = document.getElementById('formObservasi');
-    const btnSimpan = document.getElementById('btnSimpan');
-    let siswaList = [];
+  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 
-    function renderAspek() {
-      document.getElementById('aspek').innerHTML = ASPEK.map(a => `
-        <label>${a.no}. Aspek ${a.nama}</label>
-        <div class="score-rubric">
-          ${a.opsi.map(([skor, ket]) => `
-            <div class="score-option">
-              <input type="radio" id="${a.key}${skor}" name="${a.key}" value="${skor}" required>
-              <label for="${a.key}${skor}">Skor ${skor}</label>
-              <span>${ket}</span>
-            </div>`).join('')}
-        </div>
-        <label>Keterangan ${a.nama} <span class="note">(Opsional)</span></label>
-        <textarea name="ket_${a.key}" placeholder="Catatan spesifik ${a.nama}..."></textarea>
-      `).join('');
+  // ================== INISIALISASI ==================
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const form = document.getElementById('formObservasi');
+  const btnSimpan = document.getElementById('btnSimpan');
+  let siswaList = [];
+
+  function renderAspek() {
+    document.getElementById('aspek').innerHTML = ASPEK.map(a => `
+      <label>${a.no}. Aspek ${a.nama}</label>
+      <div class="score-rubric">
+        ${a.opsi.map(([skor, ket]) => `
+          <div class="score-option">
+            <input type="radio" id="${a.key}${skor}" name="${a.key}" value="${skor}" required>
+            <label for="${a.key}${skor}">Skor ${skor}</label>
+            <span>${ket}</span>
+          </div>`).join('')}
+      </div>
+      <label>Keterangan ${a.nama} <span class="note">(Opsional)</span></label>
+      <textarea name="ket_${a.key}" placeholder="Catatan spesifik ${a.nama}..."></textarea>
+    `).join('');
+  }
+
+  function renderPenguji() {
+    const select = document.getElementById('penguji');
+    PENGUJI.forEach(nama => {
+      const opt = document.createElement('option');
+      opt.value = nama;
+      opt.textContent = nama;
+      select.appendChild(opt);
+    });
+  }
+
+  // ================== HELPER TANGGAL ==================
+  // Format tanggal "2020-09-12" -> "12 September 2020" (tanpa zona waktu, aman dari geser tanggal)
+  function formatTanggal(tglStr) {
+    if (!tglStr) return '';
+    const [y, m, d] = tglStr.split('-').map(Number);
+    return `${d} ${BULAN[m - 1]} ${y}`;
+  }
+
+  // Hitung usia dalam format "X tahun Y bulan" dari tanggal lahir
+  function hitungUsia(tglStr) {
+    if (!tglStr) return '';
+    const [y, m, d] = tglStr.split('-').map(Number);
+    const now = new Date();
+    let tahun = now.getFullYear() - y;
+    let bulan = (now.getMonth() + 1) - m;
+    if (now.getDate() < d) bulan--;
+    if (bulan < 0) { tahun--; bulan += 12; }
+    return `${tahun} tahun ${bulan} bulan`;
+  }
+
+  function formatTTL(s) {
+    return [s.tempat_lahir_siswa, formatTanggal(s.tanggal_lahir_siswa)].filter(Boolean).join(', ');
+  }
+
+  // ================== DATA SISWA ==================
+  async function loadSiswa() {
+    const { data, error } = await sb
+      .from('data_diri_calon_murid')
+      .select('no_pendaftaran, nama_lengkap_siswa, tempat_lahir_siswa, tanggal_lahir_siswa, jenis_kelamin')
+      .order('no_pendaftaran', { ascending: true });
+
+    if (error) {
+      alert('Gagal memuat data siswa: ' + error.message);
+      return;
+    }
+    siswaList = data || [];
+    document.getElementById('listPendaftaran').innerHTML =
+      siswaList.map(s => `<option value="${s.no_pendaftaran}">`).join('');
+  }
+
+  function isiSiswa(noDaftar) {
+    const s = siswaList.find(x => x.no_pendaftaran === noDaftar);
+    document.getElementById('namaSiswa').value = s ? s.nama_lengkap_siswa : '';
+    document.getElementById('ttl').value = s ? formatTTL(s) : '';
+    document.getElementById('usia').value = s ? hitungUsia(s.tanggal_lahir_siswa) : '';
+    document.getElementById('jenisKelamin').value = s ? (s.jenis_kelamin ?? '') : '';
+  }
+
+  function setLoading(on) {
+    btnSimpan.disabled = on;
+    btnSimpan.textContent = on ? 'Menyimpan...' : 'SIMPAN DATA PENILAIAN';
+    document.getElementById('loading').style.display = on ? 'block' : 'none';
+  }
+
+  // ================== EVENT ==================
+  document.getElementById('noDaftar').addEventListener('input', e => {
+    isiSiswa(e.target.value.trim());
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const noDaftar = document.getElementById('noDaftar').value.trim();
+    const siswa = siswaList.find(s => s.no_pendaftaran === noDaftar);
+    if (!siswa) {
+      alert('No Pendaftaran tidak valid atau belum dipilih.');
+      return;
     }
 
-    function renderPenguji() {
-      const select = document.getElementById('penguji');
-      PENGUJI.forEach(nama => {
-        const opt = document.createElement('option');
-        opt.value = nama;
-        opt.textContent = nama;
-        select.appendChild(opt);
-      });
-    }
+    const row = {
+      penguji: document.getElementById('penguji').value,
+      no_pendaftaran: siswa.no_pendaftaran,
+      nama_siswa: siswa.nama_lengkap_siswa,
+      ttl: formatTTL(siswa),
+      usia: hitungUsia(siswa.tanggal_lahir_siswa),
+      jenis_kelamin: siswa.jenis_kelamin ?? ''
+    };
 
-    // ⚠️ SESUAIKAN nama kolom dengan tabel data_diri_calon_murid
-    async function loadSiswa() {
-      const { data, error } = await sb
-        .from('data_diri_calon_murid')
-        .select('no_pendaftaran, nama_lengkap_siswa, tempat_lahir_siswa, tanggal_lahir_siswa, usia, jenis_kelamin')
-        .order('no_pendaftaran', { ascending: true });
-
-      if (error) {
-        alert('Gagal memuat data siswa: ' + error.message);
-        return;
-      }
-      siswaList = data || [];
-      document.getElementById('listPendaftaran').innerHTML =
-        siswaList.map(s => `<option value="${s.no_pendaftaran}">`).join('');
-    }
-
-    function formatTTL(s) {
-      const tgl = s.tanggal_lahir ? new Date(s.tanggal_lahir).toLocaleDateString('id-ID', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      }) : '';
-      return [s.tempat_lahir, tgl].filter(Boolean).join(', ');
-    }
-
-    function isiSiswa(noDaftar) {
-      const s = siswaList.find(x => x.no_pendaftaran === noDaftar);
-      document.getElementById('namaSiswa').value = s ? s.nama_lengkap_siswa : '';
-      document.getElementById('ttl').value = s ? formatTTL(s) : '';
-      document.getElementById('usia').value = s ? (s.usia ?? '') : '';
-      document.getElementById('jenisKelamin').value = s ? (s.jenis_kelamin ?? '') : '';
-    }
-
-    function setLoading(on) {
-      btnSimpan.disabled = on;
-      btnSimpan.textContent = on ? 'Menyimpan...' : 'SIMPAN DATA PENILAIAN';
-      document.getElementById('loading').style.display = on ? 'block' : 'none';
-    }
-
-    // ================== EVENT ==================
-    document.getElementById('noDaftar').addEventListener('input', e => {
-      isiSiswa(e.target.value.trim());
+    ASPEK.forEach(a => {
+      const dipilih = form.querySelector(`input[name="${a.key}"]:checked`);
+      const ket = form.querySelector(`[name="ket_${a.key}"]`).value.trim();
+      row[`skor_${a.col}`] = dipilih ? Number(dipilih.value) : null;
+      row[`ket_${a.col}`] = ket || null;
     });
 
-    form.addEventListener('submit', async e => {
-      e.preventDefault(); // validasi 'required' sudah ditangani browser
+    setLoading(true);
+    const { error } = await sb.from('hasil_observasi').insert(row);
+    setLoading(false);
 
-      const noDaftar = document.getElementById('noDaftar').value.trim();
-      const siswa = siswaList.find(s => s.no_pendaftaran === noDaftar);
-      if (!siswa) {
-        alert('No Pendaftaran tidak valid atau belum dipilih.');
-        return;
-      }
+    if (error) {
+      alert('Gagal menyimpan: ' + error.message);
+      return;
+    }
 
-      const row = {
-        penguji: document.getElementById('penguji').value,
-        no_pendaftaran: siswa.no_pendaftaran,
-        nama_siswa: siswa.nama_lengkap_siswa,
-        ttl: formatTTL(siswa),
-        usia: String(siswa.usia ?? ''),
-        jenis_kelamin: siswa.jenis_kelamin ?? ''
-      };
+    alert(`Alhamdulillah, data ${siswa.nama_lengkap_siswa} berhasil disimpan!`);
+    form.reset();
+    window.scrollTo(0, 0);
+  });
 
-      ASPEK.forEach(a => {
-        const dipilih = form.querySelector(`input[name="${a.key}"]:checked`);
-        const ket = form.querySelector(`[name="ket_${a.key}"]`).value.trim();
-        row[`skor_${a.col}`] = dipilih ? Number(dipilih.value) : null;
-        row[`ket_${a.col}`] = ket || null;
-      });
-
-      setLoading(true);
-      const { error } = await sb.from('hasil_observasi').insert(row);
-      setLoading(false);
-
-      if (error) {
-        alert('Gagal menyimpan: ' + error.message);
-        return;
-      }
-
-      alert(`Alhamdulillah, data ${siswa.nama_lengkap_siswa} berhasil disimpan!`);
-      form.reset();
-      window.scrollTo(0, 0);
-    });
-
-    // ================== START ==================
-    renderAspek();
-    renderPenguji();
-    loadSiswa();
-  </script>
-</body>
+  // ================== START ==================
+  renderAspek();
+  renderPenguji();
+  loadSiswa();
+</script>
+  </body>
 </html>
