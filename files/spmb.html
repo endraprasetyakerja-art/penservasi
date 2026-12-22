@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPMB Al-Madinah Nogosari</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .hidden { display: none !important; }
+    body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .card-custom { border-radius: 12px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .hero-banner { background: linear-gradient(135deg, #0f766e, #14b8a6); color: white; border-radius: 12px; padding: 30px 20px; }
+
+    #area-cetak-lengkap {
+      font-family: Arial, sans-serif; font-size: 14pt; line-height: 1.4; color: #000;
+    }
+    #area-cetak-lengkap .cetak-header-dokumen { text-align: center; margin-bottom: 16px; }
+    #area-cetak-lengkap .cetak-judul-utama { margin: 0 0 6px 0; font-size: 15pt; font-weight: 700; line-height: 1.35; }
+    #area-cetak-lengkap .cetak-judul-instansi { margin: 0; font-size: 14pt; font-weight: 700; line-height: 1.4; }
+    #area-cetak-lengkap .cetak-judul-tahun { margin: 6px 0 0 0; font-size: 14pt; font-weight: 700; line-height: 1.4; }
+    #area-cetak-lengkap .cetak-judul-bagian {
+      margin: 14px 0 10px 0; background-color: #f0f0f0; padding: 8px 10px; font-size: 15pt; font-weight: 700;
+      line-height: 1.35; break-after: avoid; page-break-after: avoid;
+    }
+    #area-cetak-lengkap .cetak-bagian-blok .cetak-judul-bagian { margin-top: 0; }
+    #area-cetak-lengkap .cetak-bagian-blok + .cetak-bagian-blok { margin-top: 12px; }
+    #area-cetak-lengkap .cetak-bagian-blok, #area-cetak-lengkap .cetak-bagian-kompak { break-inside: avoid; page-break-inside: avoid; }
+    #area-cetak-lengkap .cetak-tabel td, #area-cetak-lengkap .cetak-tabel th {
+      font-size: 14pt; line-height: 1.4; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; padding: 5px 7px;
+    }
+    #area-cetak-lengkap .cetak-tabel--dua-kolom td:first-child { width: 22%; }
+    #area-cetak-lengkap .cetak-tabel--ringkas td { padding: 4px 6px; }
+    #area-cetak-lengkap .cetak-halaman-pernyataan { font-size: 14pt; line-height: 1.4; }
+    #area-cetak-lengkap .cetak-judul-pernyataan { margin: 0; font-size: 15pt; font-weight: 700; text-decoration: underline; line-height: 1.35; }
+    #area-cetak-lengkap .cetak-halaman-pernyataan .cetak-bagian-blok,
+    #area-cetak-lengkap .cetak-halaman-pernyataan .cetak-kotak-pernyataan { break-inside: avoid; page-break-inside: avoid; }
+
+    @media print {
+      @page { size: A4; margin: 2.54cm 1.5cm 1.5cm 1.5cm; }
+      @page :first { margin-top: 1cm; }
+      body { background: white !important; }
+      body * { visibility: hidden; }
+      body:not(.print-rekap) #areaCetak, body:not(.print-rekap) #appContainer, body:not(.print-rekap) .no-print {
+        display: none !important; visibility: hidden !important;
+      }
+      body:not(.print-rekap) #area-cetak-lengkap, body:not(.print-rekap) #area-cetak-lengkap * { visibility: visible; }
+      body:not(.print-rekap) #area-cetak-lengkap {
+        display: block !important; position: absolute; left: 0; top: 0; width: 100% !important; max-width: none !important;
+        padding: 0 !important; margin: 0 !important; font-size: 14pt !important; line-height: 1.4 !important;
+        box-shadow: none !important; border: none !important;
+      }
+      #area-cetak-lengkap table, #area-cetak-lengkap tbody, #area-cetak-lengkap tr { break-inside: avoid; page-break-inside: avoid; }
+      #area-cetak-lengkap table { width: 100% !important; max-width: 100% !important; border-collapse: collapse; table-layout: fixed; }
+      #area-cetak-lengkap thead { display: table-header-group; }
+      #area-cetak-lengkap tbody { display: table-row-group; }
+      #area-cetak-lengkap td, #area-cetak-lengkap th {
+        font-size: 14pt !important; line-height: 1.4 !important; padding: 5px 7px !important; vertical-align: top;
+        word-wrap: break-word; overflow-wrap: break-word; word-break: break-word;
+      }
+      #area-cetak-lengkap .cetak-judul-bagian, #area-cetak-lengkap .cetak-judul-utama, #area-cetak-lengkap .cetak-judul-pernyataan {
+        font-size: 15pt !important; font-weight: 700 !important; break-after: avoid; page-break-after: avoid;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      #area-cetak-lengkap .cetak-bagian-blok, #area-cetak-lengkap .cetak-bagian-kompak,
+      #area-cetak-lengkap .cetak-blok-ttd, #area-cetak-lengkap .cetak-header-dokumen { break-inside: avoid; page-break-inside: avoid; }
+      #area-cetak-lengkap .cetak-halaman-pernyataan {
+        page-break-before: always; break-before: page; padding-top: 0 !important; margin-top: 0; font-size: 14pt !important;
+      }
+      body.print-rekap #area-cetak-rekap, body.print-rekap #area-cetak-rekap * { visibility: visible; }
+      body.print-rekap #area-cetak-rekap { display: block !important; position: absolute; left: 0; top: 0; width: 100% !important; max-width: none !important; }
+      body.print-rekap .no-print { display: none !important; visibility: hidden !important; }
+      body.print-rekap #area-cetak-rekap table tr { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="appContainer" class="container py-4" style="max-width: 500px;">
+
+  <!-- 1. BERANDA -->
+  <div id="pageLanding" class="page-content">
+    <div class="hero-banner text-center mb-4">
+      <h3 class="font-weight-bold">SPMB Online</h3>
+      <p class="mb-0">Al-Madinah Nogosari</p>
+    </div>
+
+    <div class="card card-custom p-3 mb-3 text-left" style="font-size: 14px; line-height: 1.6;">
+      <h6 class="font-weight-bold text-dark mb-3 text-center">Panduan Pendaftaran</h6>
+      <div class="alert alert-warning p-2 mb-3 text-dark shadow-sm" style="border-radius: 8px; background-color: #fff3cd; border: 1px solid #ffe69c;">
+        <strong><span style="font-size: 16px;">📌</span> PERSIAPAN:</strong><br>
+        Sebelum mengisi, pastikan Anda telah menyiapkan:
+        <ul class="mb-0 pl-3 mt-1">
+          <li><strong>Akte Kelahiran</strong></li>
+          <li><strong>Kartu Keluarga (KK)</strong></li>
+          <li><strong>Bukti Pembayaran Pendaftaran</strong></li>
+        </ul>
+      </div>
+      <div style="padding-left: 5px;">
+        <ol class="pl-3 mb-0" style="color: #495057;">
+          <li class="mb-2">Pertama kali masuk? Silakan klik tombol <strong>Daftar Akun Baru</strong> di bawah.</li>
+          <li class="mb-3">Isi dan lengkapi pendaftaran akun, lalu <strong>Login</strong> menggunakan <i>username</i> dan <i>password</i> yang baru saja Anda buat.</li>
+          <li class="mb-3 p-2 shadow-sm" style="background-color: #e8f4fd; border-left: 4px solid #0d6efd; border-radius: 4px;">
+            Silakan isi formulir mulai dari <strong>Tahap 1 sampai 10</strong>.<br>
+            <strong class="text-danger">PENTING:</strong> Pada <strong>Tahap 11</strong>, pastikan Anda <strong>meng-upload bukti pembayaran</strong> uang pendaftaran dan <strong>mencentang persetujuan pernyataan</strong>. Kemudian klik tombol <strong>Kirim Formulir Pendaftaran</strong>.
+          </li>
+          <li class="mb-3 p-2 shadow-sm" style="background-color: #e8f4fd; border-left: 4px solid #0d6efd; border-radius: 4px;">
+            Setelah klik tombol Kirim Formulir Pendaftaran, akan muncul halaman hasil cetak <i>(print out)</i> dari data yang Anda isikan.<br>
+            Silakan klik <strong>Simpan dalam bentuk PDF</strong> (dan bisa dicetak bila perlu).
+          </li>
+          <li class="mb-1">Pastikan mengisi formulir dengan <strong>data yang sebenarnya</strong>, karena data tersebut akan digunakan untuk kepentingan pendataan Yayasan dan Dinas Pendidikan (Dapodik).</li>
+        </ol>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-success btn-block font-weight-bold py-2 mb-2" onclick="bukaPage('Signup')">Daftar Akun Baru</button>
+    <button type="button" class="btn btn-outline-info btn-block font-weight-bold py-2" onclick="bukaPage('Login')">Sudah Punya Akun? Login</button>
+    <a href="index.html" class="btn btn-link btn-block mt-2 text-secondary">← Kembali ke Beranda Sekolah</a>
+  </div>
+
+  <!-- 2. LOGIN -->
+  <div id="pageLogin" class="page-content hidden">
+    <div class="text-center mb-4">
+      <h4 class="text-info font-weight-bold">Masuk Akun SPMB</h4>
+      <p class="text-muted small">Silakan masuk menggunakan akun yang telah terdaftar</p>
+    </div>
+    <div class="card card-custom p-4">
+      <div class="form-group">
+        <label class="font-weight-bold">Username</label>
+        <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan Username (admin memakai 'admin')">
+      </div>
+      <div class="form-group">
+        <label class="font-weight-bold">Password</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password">
+      </div>
+      <button type="button" class="btn btn-info btn-block font-weight-bold py-2" onclick="prosesLogin()">Masuk</button>
+      <div class="text-center mt-3">
+        <p class="text-muted small mb-1">Belum punya akun? <a href="javascript:void(0)" onclick="bukaPage('Signup')" class="text-success font-weight-bold">Daftar Akun</a></p>
+        <p class="text-muted small"><a href="javascript:void(0)" onclick="bukaPage('Landing')" class="text-secondary">← Kembali ke Beranda</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SIGNUP -->
+  <div id="pageSignup" class="page-content hidden">
+    <div class="text-center mb-4">
+      <h4 class="text-success font-weight-bold">Buat Akun Wali Murid</h4>
+      <p class="text-muted small">Lengkapi data akun untuk mulai mengisi pendaftaran</p>
+    </div>
+    <div class="card card-custom p-4">
+      <div class="form-group">
+        <label class="font-weight-bold">Nama Lengkap Wali Murid</label>
+        <input type="text" id="regNamaWali" class="form-control" placeholder="Contoh: Ahmad Dahlan">
+      </div>
+      <div class="form-group">
+        <label class="font-weight-bold">Nama Calon Siswa</label>
+        <input type="text" id="regNamaSiswa" class="form-control" placeholder="Contoh: Muhammad Ali">
+      </div>
+      <div class="form-group">
+        <label class="font-weight-bold">No. WhatsApp</label>
+        <input type="text" id="regNoWa" class="form-control" placeholder="Contoh: 08123456789">
+      </div>
+      <div class="form-group">
+        <label class="font-weight-bold">Username Baru</label>
+        <input type="text" id="regUsername" class="form-control" placeholder="Buat username (tanpa spasi)">
+      </div>
+      <div class="form-group">
+        <label class="font-weight-bold">Password</label>
+        <input type="password" id="regPassword" class="form-control" placeholder="Buat password">
+      </div>
+      <button type="button" class="btn btn-success btn-block font-weight-bold py-2" onclick="prosesDaftar()">Daftar Akun</button>
+      <button type="button" class="btn btn-light btn-block text-muted btn-sm mt-2" onclick="bukaPage('Login')">Sudah Ada Akun? Login</button>
+    </div>
+  </div>
+
+  <!-- 4. DASHBOARD & FORM 11 TAHAP -->
+  <div id="pageDashboard" class="page-content hidden">
+    <div class="card card-custom p-3 mb-3 bg-white d-flex flex-row justify-content-between align-items-center">
+      <div>
+        <h5 class="font-weight-bold text-success mb-0" id="txtSapaan">Selamat Datang</h5>
+        <small class="text-muted d-block">Calon Murid: <strong id="txtNamaAnak" class="text-dark">-</strong></small>
+        <small id="txtNoDaftarWrap" class="text-muted d-none">No. Pendaftaran: <strong id="txtNoDaftar" class="text-dark">-</strong></small>
+      </div>
+      <button type="button" class="btn btn-outline-danger btn-sm" onclick="prosesLogout()">Keluar</button>
+    </div>
+
+    <div class="card card-custom p-3 mb-3 bg-white">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="font-weight-bold text-secondary" id="lblJudulTahap">Tahap 1 dari 11: Data Diri Siswa</span>
+        <span class="badge badge-success px-2 py-1" id="lblProgresBadges">10%</span>
+      </div>
+      <div class="progress" style="height: 8px;">
+        <div id="progressBar" class="progress-bar bg-success" role="progressbar" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+
+    <form id="formSPMB" onsubmit="event.preventDefault();">
+
+      <div id="step1" class="step-content card card-custom p-4 mb-3" style="display: block;">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">1. Data Diri Calon Murid</h5>
+        <h6 class="font-weight-bold text-success mb-3">A. Identitas Utama</h6>
+        <div class="row">
+          <div class="col-md-8 form-group">
+            <label class="font-weight-bold">Nama Lengkap Siswa</label>
+            <input type="text" id="f1_nama_lengkap" class="form-control" placeholder="Sesuai akta kelahiran">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Nama Panggilan</label>
+            <input type="text" id="f1_nama_panggilan" class="form-control" placeholder="Nama panggilan">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">NIK Siswa</label>
+            <input type="text" id="f1_nik" class="form-control" placeholder="16 Digit NIK Anak">
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">No. Kartu Keluarga (KK)</label>
+            <input type="text" id="f1_no_kk" class="form-control" placeholder="16 Digit No KK">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Tempat Lahir</label>
+            <input type="text" id="f1_tempat_lahir" class="form-control" placeholder="Kota/Kabupaten">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Tanggal Lahir</label>
+            <input type="date" id="f1_tgl_lahir" class="form-control">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Jenis Kelamin</label>
+            <select id="f1_jk" class="form-control">
+              <option value="">-- Pilih --</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+        </div>
+        <h6 class="font-weight-bold text-success mt-4 mb-3">B. Keluarga & Tempat Tinggal</h6>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Anak Ke-</label>
+            <input type="number" id="f1_anak_ke" class="form-control" min="1" placeholder="Anak ke berapa">
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Jumlah Saudara Kandung</label>
+            <input type="number" id="f1_jml_saudara" class="form-control" min="0" placeholder="Jumlah saudara">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="font-weight-bold">Alamat Jalan / Dukuh</label>
+          <textarea id="f1_alamat" class="form-control" rows="2" placeholder="Nama jalan / dukuh / perumahan"></textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">RT / RW</label>
+            <input type="text" id="f1_rt_rw" class="form-control" placeholder="Misal: 001/002">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Kelurahan / Desa</label>
+            <input type="text" id="f1_kelurahan" class="form-control" placeholder="Desa/Kelurahan">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Kecamatan</label>
+            <input type="text" id="f1_kecamatan" class="form-control" placeholder="Kecamatan">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Kabupaten / Kota</label>
+            <input type="text" id="f1_kabupaten" class="form-control" placeholder="Kabupaten/Kota">
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Kode Pos</label>
+            <input type="text" id="f1_kodepos" class="form-control" placeholder="Kode Pos">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Jarak ke Sekolah (Km)</label>
+            <input type="number" id="f1_jarak" class="form-control" step="0.1" min="0" placeholder="Jarak rumah ke sekolah">
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Mode Transportasi ke Sekolah</label>
+            <select id="f1_transportasi" class="form-control">
+              <option value="">-- Pilih Mode Transportasi --</option>
+              <option value="Jalan kaki">Jalan kaki</option>
+              <option value="Kendaraan pribadi">Kendaraan pribadi</option>
+              <option value="Kendaraan umum/angkot/Pete-pete">Kendaraan umum/angkot/Pete-pete</option>
+              <option value="Jemputan Sekolah">Jemputan Sekolah</option>
+              <option value="Kereta Api">Kereta Api</option>
+              <option value="Ojek">Ojek</option>
+              <option value="Andong/Bendi/Sado/Dokar/Delman/Becak">Andong/Bendi/Sado/Dokar/Delman/Becak</option>
+              <option value="Perahu penyeberangan/Rakit/Getek">Perahu penyeberangan/Rakit/Getek</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Bertempat Tinggal Pada</label>
+            <select id="f1_tempat_tinggal" class="form-control">
+              <option value="">-- Pilih --</option>
+              <option value="Orang Tua">Orang Tua</option>
+              <option value="Wali">Wali</option>
+              <option value="Asrama / Panti">Asrama / Panti</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <h6 class="font-weight-bold text-success mt-4 mb-3">C. Fisik, Kesehatan & Informasi Lainnya</h6>
+        <div class="row">
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Tinggi Badan (cm)</label>
+            <input type="number" id="f1_tinggi" class="form-control" step="0.1" placeholder="Dalam cm">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Berat Badan (kg)</label>
+            <input type="number" id="f1_berat" class="form-control" step="0.1" placeholder="Dalam kg">
+          </div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Golongan Darah</label>
+            <select id="f1_goldar" class="form-control">
+              <option value="Belum Tahu">Belum Tahu</option>
+              <option value="A">A</option><option value="B">B</option><option value="AB">AB</option><option value="O">O</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="font-weight-bold">Penyakit yang Pernah Diderita</label>
+          <input type="text" id="f1_penyakit" class="form-control" placeholder="Sebutkan jika ada">
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Prestasi di Sekolah</label>
+            <textarea id="f1_prestasi_sekolah" class="form-control" rows="2" placeholder="Sebutkan jika ada"></textarea>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Prestasi di Luar Sekolah</label>
+            <textarea id="f1_prestasi_luar" class="form-control" rows="2" placeholder="Sebutkan jika ada"></textarea>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Bahasa Sehari-hari</label>
+            <input type="text" id="f1_bahasa" class="form-control" placeholder="Bahasa yang digunakan">
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Mengetahui Info SPMB Dari</label>
+            <select id="f1_info_dari" class="form-control">
+              <option value="">-- Pilih --</option>
+              <option value="Brosur / Spanduk">Brosur / Spanduk</option>
+              <option value="Facebook / Instagram">Facebook / Instagram</option>
+              <option value="Teman / Keluarga">Teman / Keluarga</option>
+              <option value="Guru TK">Guru TK</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="step2" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">2. Kesejahteraan Calon Murid</h5>
+        <div class="alert alert-info py-2"><i class="fas fa-info-circle"></i> Lewati (kosongkan) tahap ini jika calon murid tidak memiliki kartu kesejahteraan.</div>
+        <div class="form-group">
+          <label class="font-weight-bold">1. Jenis Kesejahteraan (Jika Ada)</label>
+          <select id="f2_jenis_kartu" class="form-control">
+            <option value="">-- Pilih Jenis Kartu --</option>
+            <option value="PKH">01) PKH</option>
+            <option value="PIP">02) PIP</option>
+            <option value="Kartu Pelindungan Sosial">03) Kartu Pelindungan Sosial</option>
+            <option value="Kartu Keluarga Sejahtera">04) Kartu Keluarga Sejahtera</option>
+            <option value="Kartu Kesehatan (BPJS)">05) Kartu Kesehatan (BPJS)</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">2. No. Kartu</label>
+            <input type="text" id="f2_no_kartu" class="form-control" placeholder="Masukkan nomor kartu">
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">3. Nama di Kartu</label>
+            <input type="text" id="f2_nama_kartu" class="form-control" placeholder="Nama yang tertera pada kartu">
+          </div>
+        </div>
+      </div>
+
+      <div id="step9" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">9. Latar Belakang/Motivasi (Data Wawancara)</h5>
+        <div class="alert alert-info py-2 mb-4"><i class="fas fa-info-circle"></i> Mohon isi pertanyaan-pertanyaan di bawah ini dengan deskripsi yang jelas sesuai dengan kondisi sebenarnya.</div>
+        <div class="form-group mb-4"><label class="font-weight-bold">1. Apa yang melatarbelakangi Bapak/Ibu memasukkan putra-putri ke Sekolah Dasar Islam Terpadu (SDIP) Al-Madinah?</label><textarea id="q1_latar_belakang" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">2. Apa yang Bapak/Ibu harapkan dari sistem pendidikan di SDIP Al-Madinah?</label><textarea id="q2_harapan_pendidikan" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">3. Berapa banyak waktu yang bisa Bapak/Ibu berikan untuk anak dalam hal pendidikan?</label><textarea id="q3_waktu_pendidikan" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">4. Kebiasaan-kebiasaan baik/penerapan agama Islam apa yang telah Bapak/Ibu berikan kepada putra/putri Anda?</label><textarea id="q4_kebiasaan_baik" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">5. Bagaimana sikap Bapak/Ibu jika putra/putri tidak mau sekolah?</label><textarea id="q5_sikap_menolak" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">6. Setelah putra/putri Bapak/Ibu diterima menjadi murid SDIP Al-Madinah, peran apa yang bisa Bapak/Ibu sumbangkan untuk kemajuan sekolah?</label><textarea id="q6_peran_ortu" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">7. Selain Bapak/Ibu, siapa lagi orang di rumah yang berpengaruh dalam pendidikan putra/putri?</label><input type="text" id="q7_pengaruh_di_rumah" class="form-control"></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">8. Apakah Bapak/Ibu bersedia menghadiri undangan-undangan pertemuan yang diselenggarakan oleh SDIP Al-Madinah?</label><textarea id="q8_kesiapan_hadir" class="form-control" rows="2"></textarea></div>
+        <div class="form-group mb-4"><label class="font-weight-bold">9. Apa saran dan kritik Bapak/Ibu untuk kemajuan SDIP Al-Madinah?</label><textarea id="q9_saran_kritik" class="form-control" rows="2"></textarea></div>
+      </div>
+
+      <div id="step7" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">7. Asal Pendidikan Calon Murid</h5>
+        <div class="row">
+          <div class="col-md-6 form-group mb-4">
+            <label class="font-weight-bold">1. Masuk sekolah ini sebagai</label>
+            <select id="f7_masuk_sebagai" class="form-control">
+              <option value="">-- Pilih Status --</option>
+              <option value="Murid Baru Kelas 1">Murid Baru Kelas 1</option>
+              <option value="Pindahan">Pindahan</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group mb-4">
+            <label class="font-weight-bold">2. Asal Anak</label>
+            <select id="f7_asal_anak" class="form-control">
+              <option value="">-- Pilih Asal --</option>
+              <option value="Taman Kanak-kanak">Taman Kanak-kanak</option>
+              <option value="Rumah tangga">Rumah tangga</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-9 form-group">
+            <label class="font-weight-bold">Nama Taman Kanak-Kanak & Alamat</label>
+            <input type="text" id="f7_nama_tk" class="form-control" placeholder="Sebutkan nama TK beserta Kec/Kab">
+          </div>
+          <div class="col-md-3 form-group">
+            <label class="font-weight-bold">Lama Belajar (Tahun)</label>
+            <div class="input-group">
+              <input type="number" id="f7_lama_belajar" class="form-control" step="1" min="0">
+              <div class="input-group-append"><span class="input-group-text">Tahun</span></div>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4">
+        <h6 class="font-weight-bold text-warning mb-3"><i class="fas fa-exchange-alt"></i> 3. Pindahan Dari (Hanya diisi jika masuk sebagai siswa pindahan)</h6>
+        <div class="row"><div class="col-md-12 form-group"><label class="font-weight-bold">a. Nama Sekolah Asal</label><input type="text" id="f7_pindahan_nama_sekolah" class="form-control"></div></div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">b. Kecamatan</label><input type="text" id="f7_pindahan_kecamatan" class="form-control"></div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">c. Kabupaten / Kota</label><input type="text" id="f7_pindahan_kabkota" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 form-group"><label class="font-weight-bold">d. Tanggal Pindah</label><input type="date" id="f7_pindahan_tanggal" class="form-control"></div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">e. Dari Tingkat / Kelas</label><input type="text" id="f7_pindahan_kelas" class="form-control"></div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">f. NISN (Jika Ada)</label><input type="text" id="f7_pindahan_nisn" class="form-control"></div>
+        </div>
+      </div>
+
+      <div id="step8" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">8. Data Perkembangan Anak</h5>
+        <p class="text-danger font-weight-bold mb-4">MOHON DIISI DENGAN SEBENARNYA</p>
+        <h6 class="font-weight-bold text-success mb-3">A. Riwayat Kelahiran</h6>
+        <div class="row mb-2">
+          <div class="col-md-6 form-group">
+            <label>1. Umur dalam kandungan</label>
+            <div class="input-group">
+              <input type="number" id="a_umur_kandungan_bln" class="form-control" placeholder="Bulan">
+              <div class="input-group-append"><span class="input-group-text">bln</span></div>
+              <input type="number" id="a_umur_kandungan_hari" class="form-control" placeholder="Hari">
+              <div class="input-group-append"><span class="input-group-text">hari</span></div>
+            </div>
+          </div>
+          <div class="col-md-6 form-group">
+            <label>2. Kelahiran</label>
+            <select id="a_jenis_kelahiran" class="form-control" onchange="toggleAlatBantu(this.value)">
+              <option value="">-- Pilih Jenis Kelahiran --</option>
+              <option value="Normal">Normal</option><option value="Operasi Caesar">Operasi Caesar</option><option value="Dengan alat bantu">Dengan alat bantu</option>
+            </select>
+            <input type="text" id="a_kelahiran_alat_bantu" class="form-control mt-2" placeholder="Sebutkan alat bantu..." style="display:none;">
+          </div>
+        </div>
+        <div class="row mb-4">
+          <div class="col-md-4 form-group"><label>3. Berat badan saat lahir (Kg)</label><input type="number" step="0.1" id="a_berat_lahir_kg" class="form-control" placeholder="Contoh: 3.2"></div>
+          <div class="col-md-8 form-group"><label>4. Keterangan lain tentang kelahiran</label><input type="text" id="a_keterangan_kelahiran" class="form-control"></div>
+        </div>
+        <h6 class="font-weight-bold text-success mb-3">B. Riwayat Kesehatan</h6>
+        <div class="form-group mb-3">
+          <label>1. Penyakit yang pernah diderita</label><br>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="b_riwayat_penyakit" value="Step"><label class="form-check-label">Step</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="b_riwayat_penyakit" value="Typus"><label class="form-check-label">Typus</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="b_riwayat_penyakit" value="Epilepsi"><label class="form-check-label">Epilepsi</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="b_riwayat_penyakit" value="Ashma Maag"><label class="form-check-label">Ashma/Maag</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="b_riwayat_penyakit" value="Diare berat"><label class="form-check-label">Diare berat</label></div>
+          <input type="text" id="b_riwayat_penyakit_lain" class="form-control mt-2" placeholder="Yang lainnya, yaitu...">
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-4 form-group">
+            <label>2. Pernah melakukan operasi</label>
+            <select id="b_pernah_operasi" class="form-control"><option value="">-- Pilih --</option><option value="true">Ya</option><option value="false">Tidak</option></select>
+          </div>
+          <div class="col-md-8 form-group"><label>3. Penyakit yang sering diderita/penyebabnya (Alergi)</label><input type="text" id="b_penyakit_alergi" class="form-control"></div>
+        </div>
+        <div class="row mb-4">
+          <div class="col-md-6 form-group"><label>4. Makanan / minuman penyebab alergi</label><input type="text" id="b_makanan_alergi" class="form-control"></div>
+          <div class="col-md-6 form-group"><label>5. Bentuk alergi yang ditimbulkan</label><input type="text" id="b_bentuk_alergi" class="form-control"></div>
+        </div>
+        <h6 class="font-weight-bold text-success mb-3">C. Rentang Perkembangan Kehidupan</h6>
+        <div class="row mb-3">
+          <div class="col-md-5 form-group"><label>1. Anak pernah pindah / domisili</label><div class="input-group"><input type="number" id="c_pindah_domisili_jml" class="form-control"><div class="input-group-append"><span class="input-group-text">kali</span></div></div></div>
+          <div class="col-md-7 form-group"><label>Yaitu di lokasi:</label><input type="text" id="c_pindah_domisili_lok" class="form-control"></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-5 form-group"><label>2. Anak ditunggu di TK selama</label><input type="text" id="c_lama_ditunggu_tk" class="form-control" placeholder="Contoh: 1 tahun / 6 bulan"></div>
+          <div class="col-md-7 form-group">
+            <label>3. Lebih nyaman diajar oleh guru</label>
+            <select id="c_preferensi_guru" class="form-control"><option value="">-- Pilih --</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option><option value="Sama saja">Sama saja</option></select>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-6 form-group"><label>4. Buang Air Kecil/Besar dibantu:</label><select id="c_bantuan_toilet" class="form-control"><option value="Sendiri">Sendiri</option><option value="Orang tua">Orang tua</option><option value="Orang lain">Orang lain...</option></select></div>
+          <div class="col-md-6 form-group"><label>5. Anak tidur dengan:</label><select id="c_teman_tidur" class="form-control"><option value="Sendiri">Sendiri</option><option value="Orang tua">Orang tua</option><option value="Orang lain">Orang lain...</option></select></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-6 form-group"><label>6. Anak mengerjakan tugas disertai:</label><select id="c_pendamping_belajar" class="form-control"><option value="Sendiri">Sendiri</option><option value="Orang tua">Orang tua</option><option value="Orang lain">Orang lain...</option></select></div>
+          <div class="col-md-6 form-group"><label>7. Anak makan dibantu:</label><select id="c_bantuan_makan" class="form-control"><option value="Sendiri">Sendiri</option><option value="Orang tua">Orang tua</option><option value="Orang lain">Orang lain...</option></select></div>
+        </div>
+        <div class="form-group mb-3">
+          <label>8. Kegiatan / les yang pernah diikuti anak:</label><br>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="c_kegiatan_ekskul" value="Sempoa"><label class="form-check-label">Sempoa</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="c_kegiatan_ekskul" value="Bahasa Inggris"><label class="form-check-label">Bahasa Inggris</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="c_kegiatan_ekskul" value="Bahasa Arab"><label class="form-check-label">Bahasa Arab</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="c_kegiatan_ekskul" value="Komputer"><label class="form-check-label">Komputer</label></div>
+          <input type="text" id="c_kegiatan_ekskul_lain" class="form-control mt-2" placeholder="Yang lain, yaitu...">
+        </div>
+        <div class="form-group mb-2"><label>9. Kondisi kemandirian (Catatan untuk FDS / Full Day School):</label><textarea id="c_catatan_kemandirian" class="form-control" rows="3"></textarea></div>
+        <script>
+          function toggleAlatBantu(val) {
+            const input = document.getElementById('a_kelahiran_alat_bantu');
+            if (val === 'Dengan alat bantu') { input.style.display = 'block'; } else { input.style.display = 'none'; input.value = ''; }
+          }
+        </script>
+      </div>
+
+      <div id="step3" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">3. Data Ayah Kandung</h5>
+        <h6 class="font-weight-bold text-success mb-3">A. Identitas Diri</h6>
+        <div class="row mb-3"><div class="col-md-12 form-group">
+          <label class="font-weight-bold d-block">Status Hidup</label>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="f3_status_hidup_ayah" id="ayah_hidup" value="Hidup" checked><label class="form-check-label" for="ayah_hidup">Hidup</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="f3_status_hidup_ayah" id="ayah_wafat" value="Wafat"><label class="form-check-label" for="ayah_wafat">Wafat</label></div>
+        </div></div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Nama Lengkap_Ayah</label><input type="text" id="f3_nama_ayah" class="form-control"></div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">NIK Ayah</label><input type="text" id="f3_nik_ayah" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 form-group"><label class="font-weight-bold">Tempat Lahir</label><input type="text" id="f3_tempat_lahir_ayah" class="form-control"></div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">Tanggal Lahir</label><input type="date" id="f3_tgl_lahir_ayah" class="form-control"></div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Pendidikan Terakhir</label>
+            <select id="f3_pendidikan_ayah" class="form-control">
+              <option value="">-- Pilih Pendidikan --</option>
+              <option value="D1">D1</option><option value="D2">D2</option><option value="D3">D3</option><option value="Informal">Informal</option>
+              <option value="Lainnya">Lainnya</option><option value="Non Formal">Non Formal</option><option value="Paket A">Paket A</option>
+              <option value="Paket B">Paket B</option><option value="Paket C">Paket C</option><option value="PAUD">PAUD</option>
+              <option value="Profesi">Profesi</option><option value="Putus SD">Putus SD</option><option value="S1">S1</option>
+              <option value="S2">S2</option><option value="S2 Terapan">S2 Terapan</option><option value="S3">S3</option>
+              <option value="S3 Terapan">S3 Terapan</option><option value="SD/Sederajat">SD/Sederajat</option>
+              <option value="SMP/Sederajat">SMP/Sederajat</option><option value="SMA/Sederajat">SMA/Sederajat</option>
+              <option value="Sp-1">Sp-1</option><option value="Sp-2">Sp-2</option><option value="Tidak Sekolah">Tidak Sekolah</option>
+              <option value="TK/Sederajat">TK/Sederajat</option>
+            </select>
+          </div>
+        </div>
+        <h6 class="font-weight-bold text-success mt-4 mb-3">B. Pekerjaan & Kontak</h6>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Pekerjaan</label>
+            <select id="f3_pekerjaan_ayah" class="form-control">
+              <option value="">-- Pilih Pekerjaan --</option>
+              <option value="Tidak Bekerja">Tidak Bekerja</option><option value="Nelayan">Nelayan</option><option value="Petani">Petani</option>
+              <option value="Peternak">Peternak</option><option value="PNS/TNI/Polri">PNS/TNI/Polri</option><option value="Karyawan Swasta">Karyawan Swasta</option>
+              <option value="Pedagang Kecil">Pedagang Kecil</option><option value="Pedagang Besar">Pedagang Besar</option>
+              <option value="Wiraswasta">Wiraswasta</option><option value="Wirausaha">Wirausaha</option><option value="Buruh">Buruh</option>
+              <option value="Pensiunan">Pensiunan</option><option value="Tenaga Kerja Indonesia">Tenaga Kerja Indonesia</option>
+              <option value="Karyawan BUMN">Karyawan BUMN</option><option value="Perdagangan">Perdagangan</option>
+              <option value="Tidak dapat diterapkan">Tidak dapat diterapkan</option><option value="Sudah Meninggal">Sudah Meninggal</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Nama Instansi / Perusahaan</label><input type="text" id="f3_instansi_ayah" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Jabatan</label><input type="text" id="f3_jabatan_ayah" class="form-control"></div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">No. HP / WhatsApp</label><input type="text" id="f3_no_hp_ayah" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 form-group"><label class="font-weight-bold">Alamat Instansi</label><input type="text" id="f3_alamat_instansi_ayah" class="form-control"></div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">Jarak ke Tempat Kerja (Km)</label><input type="number" id="f3_jarak_kerja_ayah" class="form-control" step="0.1"></div>
+        </div>
+        <h6 class="font-weight-bold text-success mt-4 mb-3">C. Kondisi Sosial & Spiritual</h6>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Penghasilan / Bulan</label>
+            <select id="f3_penghasilan_ayah" class="form-control">
+              <option value="">-- Pilih Rentang Penghasilan --</option>
+              <option value="Tidak berpenghasilan">Tidak berpenghasilan</option><option value="< 500.000">&lt; 500.000</option>
+              <option value="500.000 - 999.999">500.000 - 999.999</option><option value="1.000.000 - 1.999.999">1.000.000 - 1.999.999</option>
+              <option value="2.000.000 - 4.999.999">2.000.000 - 4.999.999</option><option value="5.000.000 - 20.000.000">5.000.000 - 20.000.000</option>
+              <option value="Lebih dari 20.000.000">Lebih dari 20.000.000</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Status Tempat Tinggal</label>
+            <select id="f3_status_tinggal_ayah" class="form-control"><option value="">-- Pilih Status --</option><option value="Milik Sendiri">a. Milik Sendiri</option><option value="Kontrak / Sewa / Dinas">b. Kontrak / Sewa / Dinas</option><option value="Lain-lain">c. Lain-lain</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Bahasa Keseharian</label><input type="text" id="f3_bahasa_ayah" class="form-control"></div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Kemampuan Membaca Al-Qur'an</label>
+            <select id="f3_baca_quran_ayah" class="form-control"><option value="">-- Pilih Kemampuan --</option><option value="Lancar dengan tajwid">a. Lancar dengan tajwid</option><option value="Lancar tanpa tajwid">b. Lancar tanpa tajwid</option><option value="Biasa">c. Biasa</option><option value="Terbata-bata">d. Terbata-bata</option><option value="Belum bisa baca">e. Belum bisa baca</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="step4" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">4. Data Ibu Kandung</h5>
+        <h6 class="font-weight-bold text-success mb-3">A. Identitas Diri</h6>
+        <div class="row mb-3"><div class="col-md-12 form-group">
+          <label class="font-weight-bold d-block">Status Hidup</label>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="f4_status_hidup_ibu" id="ibu_hidup" value="Hidup" checked><label class="form-check-label" for="ibu_hidup">Hidup</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="f4_status_hidup_ibu" id="ibu_wafat" value="Wafat"><label class="form-check-label" for="ibu_wafat">Wafat</label></div>
+        </div></div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Nama Lengkap_Ibu</label><input type="text" id="f4_nama_ibu" class="form-control"></div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">NIK Ibu</label><input type="text" id="f4_nik_ibu" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 form-group"><label class="font-weight-bold">Tempat Lahir</label><input type="text" id="f4_tempat_lahir_ibu" class="form-control"></div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">Tanggal Lahir</label><input type="date" id="f4_tgl_lahir_ibu" class="form-control"></div>
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Pendidikan Terakhir</label>
+            <select id="f4_pendidikan_ibu" class="form-control">
+              <option value="">-- Pilih Pendidikan --</option>
+              <option value="D1">D1</option><option value="D2">D2</option><option value="D3">D3</option><option value="Informal">Informal</option>
+              <option value="Lainnya">Lainnya</option><option value="Non Formal">Non Formal</option><option value="Paket A">Paket A</option>
+              <option value="Paket B">Paket B</option><option value="Paket C">Paket C</option><option value="PAUD">PAUD</option>
+              <option value="Profesi">Profesi</option><option value="Putus SD">Putus SD</option><option value="S1">S1</option>
+              <option value="S2">S2</option><option value="S2 Terapan">S2 Terapan</option><option value="S3">S3</option>
+              <option value="S3 Terapan">S3 Terapan</option><option value="SD/Sederajat">SD/Sederajat</option>
+              <option value="SMP/Sederajat">SMP/Sederajat</option><option value="SMA/Sederajat">SMA/Sederajat</option>
+              <option value="Sp-1">Sp-1</option><option value="Sp-2">Sp-2</option><option value="Tidak Sekolah">Tidak Sekolah</option>
+              <option value="TK/Sederajat">TK/Sederajat</option>
+            </select>
+          </div>
+        </div>
+        <h6 class="font-weight-bold text-success mt-4 mb-3">B. Pekerjaan & Kontak</h6>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Pekerjaan</label>
+            <select id="f4_pekerjaan_ibu" class="form-control">
+              <option value="">-- Pilih Pekerjaan --</option>
+              <option value="Tidak Bekerja">Tidak Bekerja</option><option value="Nelayan">Nelayan</option><option value="Petani">Petani</option>
+              <option value="Peternak">Peternak</option><option value="PNS/TNI/Polri">PNS/TNI/Polri</option><option value="Karyawan Swasta">Karyawan Swasta</option>
+              <option value="Pedagang Kecil">Pedagang Kecil</option><option value="Pedagang Besar">Pedagang Besar</option>
+              <option value="Wiraswasta">Wiraswasta</option><option value="Wirausaha">Wirausaha</option><option value="Buruh">Buruh</option>
+              <option value="Pensiunan">Pensiunan</option><option value="Tenaga Kerja Indonesia">Tenaga Kerja Indonesia</option>
+              <option value="Karyawan BUMN">Karyawan BUMN</option><option value="Perdagangan">Perdagangan</option>
+              <option value="Tidak dapat diterapkan">Tidak dapat diterapkan</option><option value="Sudah Meninggal">Sudah Meninggal</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Nama Instansi / Perusahaan</label><input type="text" id="f4_instansi_ibu" class="form-control" placeholder="Kosongkan jika IRT"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Jabatan</label><input type="text" id="f4_jabatan_ibu" class="form-control" placeholder="Kosongkan jika IRT"></div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">No. HP / WhatsApp</label><input type="text" id="f4_no_hp_ibu" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 form-group"><label class="font-weight-bold">Alamat Instansi</label><input type="text" id="f4_alamat_instansi_ibu" class="form-control" placeholder="Kosongkan jika IRT"></div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">Jarak ke Tempat Kerja (Km)</label><input type="number" id="f4_jarak_kerja_ibu" class="form-control" step="0.1"></div>
+        </div>
+        <h6 class="font-weight-bold text-success mt-4 mb-3">C. Kondisi Sosial & Spiritual</h6>
+        <div class="row">
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Penghasilan / Bulan</label>
+            <select id="f4_penghasilan_ibu" class="form-control">
+              <option value="">-- Pilih Rentang Penghasilan --</option>
+              <option value="Tidak berpenghasilan">Tidak berpenghasilan</option><option value="< 500.000">&lt; 500.000</option>
+              <option value="500.000 - 999.999">500.000 - 999.999</option><option value="1.000.000 - 1.999.999">1.000.000 - 1.999.999</option>
+              <option value="2.000.000 - 4.999.999">2.000.000 - 4.999.999</option><option value="5.000.000 - 20.000.000">5.000.000 - 20.000.000</option>
+              <option value="Lebih dari 20.000.000">Lebih dari 20.000.000</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Status Tempat Tinggal</label>
+            <select id="f4_status_tinggal_ibu" class="form-control"><option value="">-- Pilih Status --</option><option value="Milik Sendiri">a. Milik Sendiri</option><option value="Kontrak / Sewa / Dinas">b. Kontrak / Sewa / Dinas</option><option value="Lain-lain">c. Lain-lain</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Bahasa Keseharian</label><input type="text" id="f4_bahasa_ibu" class="form-control"></div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Kemampuan Membaca Al-Qur'an</label>
+            <select id="f4_baca_quran_ibu" class="form-control"><option value="">-- Pilih Kemampuan --</option><option value="Lancar dengan tajwid">a. Lancar dengan tajwid</option><option value="Lancar tanpa tajwid">b. Lancar tanpa tajwid</option><option value="Biasa">c. Biasa</option><option value="Terbata-bata">d. Terbata-bata</option><option value="Belum bisa baca">e. Belum bisa baca</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="step5" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">5. Data Wali Murid</h5>
+        <div class="alert alert-warning py-2 mb-4"><i class="fas fa-exclamation-triangle"></i> <strong>Perhatian:</strong> Bagian ini hanya diisi jika calon murid tinggal bersama dan diasuh oleh Wali (bukan Ayah/Ibu kandung). Jika diasuh oleh orang tua kandung, silakan <strong>lewati (kosongkan)</strong> tahap ini.</div>
+        <div class="form-group mb-4">
+          <label class="font-weight-bold">Hubungan Wali dengan Calon Murid</label>
+          <select id="f5_hubungan_wali" class="form-control"><option value="">-- Pilih Hubungan --</option><option value="Kakek / Nenek">Kakek / Nenek</option><option value="Paman / Bibi">Paman / Bibi</option><option value="Kakak Kandung">Kakak Kandung</option><option value="Lainnya">Lainnya</option></select>
+        </div>
+        <div class="row">
+          <div class="col-md-6 form-group"><label class="font-weight-bold">Nama Lengkap Wali</label><input type="text" id="f5_nama_wali" class="form-control"></div>
+          <div class="col-md-6 form-group"><label class="font-weight-bold">NIK Wali</label><input type="text" id="f5_nik_wali" class="form-control"></div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 form-group">
+            <label class="font-weight-bold">Pendidikan Terakhir</label>
+            <select id="f5_pendidikan_wali" class="form-control">
+              <option value="">-- Pilih Pendidikan --</option>
+              <option value="D1">D1</option><option value="D2">D2</option><option value="D3">D3</option><option value="Informal">Informal</option>
+              <option value="Lainnya">Lainnya</option><option value="Non Formal">Non Formal</option><option value="Paket A">Paket A</option>
+              <option value="Paket B">Paket B</option><option value="Paket C">Paket C</option><option value="PAUD">PAUD</option>
+              <option value="Profesi">Profesi</option><option value="Putus SD">Putus SD</option><option value="S1">S1</option>
+              <option value="S2">S2</option><option value="S2 Terapan">S2 Terapan</option><option value="S3">S3</option>
+              <option value="S3 Terapan">S3 Terapan</option><option value="SD/Sederajat">SD/Sederajat</option>
+              <option value="SMP/Sederajat">SMP/Sederajat</option><option value="SMA/Sederajat">SMA/Sederajat</option>
+              <option value="Sp-1">Sp-1</option><option value="Sp-2">Sp-2</option><option value="Tidak Sekolah">Tidak Sekolah</option>
+              <option value="TK/Sederajat">TK/Sederajat</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="font-weight-bold">Pekerjaan</label>
+            <select id="f5_pekerjaan_wali" class="form-control">
+              <option value="">-- Pilih Pekerjaan --</option>
+              <option value="Tidak Bekerja">Tidak Bekerja</option><option value="Nelayan">Nelayan</option><option value="Petani">Petani</option>
+              <option value="Peternak">Peternak</option><option value="PNS/TNI/Polri">PNS/TNI/Polri</option><option value="Karyawan Swasta">Karyawan Swasta</option>
+              <option value="Pedagang Kecil">Pedagang Kecil</option><option value="Pedagang Besar">Pedagang Besar</option>
+              <option value="Wiraswasta">Wiraswasta</option><option value="Wirausaha">Wirausaha</option><option value="Buruh">Buruh</option>
+              <option value="Pensiunan">Pensiunan</option><option value="Tenaga Kerja Indonesia">Tenaga Kerja Indonesia</option>
+              <option value="Karyawan BUMN">Karyawan BUMN</option><option value="Perdagangan">Perdagangan</option>
+              <option value="Tidak dapat diterapkan">Tidak dapat diterapkan</option><option value="Sudah Meninggal">Sudah Meninggal</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="col-md-4 form-group"><label class="font-weight-bold">No. HP / WhatsApp</label><input type="text" id="f5_no_hp_wali" class="form-control"></div>
+        </div>
+      </div>
+
+      <div id="step6" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">6. Data Saudara Kandung</h5>
+        <div class="alert alert-info py-2 mb-4"><i class="fas fa-info-circle"></i> Kosongkan jika calon murid adalah anak tunggal. Klik tombol <strong>Tambah Saudara</strong> untuk memasukkan data saudara kandung.</div>
+        <div id="saudara_wrapper">
+          <div class="saudara-row mb-3" id="saudara_1">
+            <h6 class="font-weight-bold text-success mb-2">Saudara 1</h6>
+            <div class="row">
+              <div class="col-md-4 form-group mb-2"><input type="text" class="form-control" name="nama_saudara[]" placeholder="Nama Lengkap"></div>
+              <div class="col-md-3 form-group mb-2"><select class="form-control" name="jk_saudara[]"><option value="">-- Kelamin --</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+              <div class="col-md-5 form-group mb-2"><input type="text" class="form-control" name="sekolah_saudara[]" placeholder="Sekolah / Pekerjaan"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-success btn-sm mt-2" onclick="tambahSaudara()"><i class="fas fa-plus"></i> Tambah Data Saudara</button>
+        <script>
+          let countSaudara = 1;
+          function tambahSaudara() {
+            countSaudara++;
+            const wrapper = document.getElementById('saudara_wrapper');
+            const html = `
+              <div class="saudara-row mb-3 mt-3" id="saudara_${countSaudara}">
+                <hr><h6 class="font-weight-bold text-success mb-2">Saudara ${countSaudara}</h6>
+                <div class="row">
+                  <div class="col-md-4 form-group mb-2"><input type="text" class="form-control" name="nama_saudara[]" placeholder="Nama Lengkap"></div>
+                  <div class="col-md-3 form-group mb-2"><select class="form-control" name="jk_saudara[]"><option value="">-- Kelamin --</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                  <div class="col-md-5 form-group mb-2"><input type="text" class="form-control" name="sekolah_saudara[]" placeholder="Sekolah / Pekerjaan"></div>
+                </div>
+              </div>`;
+            wrapper.insertAdjacentHTML('beforeend', html);
+          }
+        </script>
+      </div>
+
+      <div id="step10" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">10. Kesanggupan Kewajiban Administrasi</h5>
+        <p class="text-muted mb-4">Mohon pilih salah satu nominal kesanggupan pada masing-masing poin di bawah ini. Kesanggupan ini dibuat sebenar-benarnya dan tanpa paksaan.</p>
+        <div class="form-group mb-4">
+          <label class="font-weight-bold text-success">1. Memberikan Infaq Uang guna Pengembangan, sebesar:</label>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_pengembangan" id="dev_2730" value="2730000"><label class="form-check-label" for="dev_2730">Rp 2.730.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_pengembangan" id="dev_2850" value="2850000"><label class="form-check-label" for="dev_2850">Rp 2.850.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_pengembangan" id="dev_2950" value="2950000"><label class="form-check-label" for="dev_2950">Rp 2.950.000,-</label></div>
+          <div class="form-check d-flex align-items-center mt-2">
+            <input class="form-check-input" type="radio" name="f10_infaq_pengembangan" id="dev_lebih" value="lebih">
+            <label class="form-check-label mr-2" for="dev_lebih">Lebih dari Rp 2.950.000,- (Rp</label>
+            <input type="number" id="f10_infaq_pengembangan_lebih" class="form-control form-control-sm w-50" placeholder="Isi nominal" min="2950001"> )
+          </div>
+        </div>
+        <div class="form-group mb-4">
+          <label class="font-weight-bold text-success">2. Memberi Infaq sarana Penunjang Pendidikan sebesar:</label>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_sarana" id="sar_1625" value="1625000"><label class="form-check-label" for="sar_1625">Rp 1.625.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_sarana" id="sar_1725" value="1725000"><label class="form-check-label" for="sar_1725">Rp 1.725.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_sarana" id="sar_1825" value="1825000"><label class="form-check-label" for="sar_1825">Rp 1.825.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_sarana" id="sar_1925" value="1925000"><label class="form-check-label" for="sar_1925">Rp 1.925.000,-</label></div>
+        </div>
+        <div class="form-group mb-4">
+          <label class="font-weight-bold text-success">3. Memberikan Infaq Pendidikan Bulanan/Syahriyah (SPP) tiap bulan sebesar:</label>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_spp" id="spp_320" value="320000"><label class="form-check-label" for="spp_320">Rp 320.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_spp" id="spp_350" value="350000"><label class="form-check-label" for="spp_350">Rp 350.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_infaq_spp" id="spp_375" value="375000"><label class="form-check-label" for="spp_375">Rp 375.000,-</label></div>
+          <div class="form-check d-flex align-items-center mt-2">
+            <input class="form-check-input" type="radio" name="f10_infaq_spp" id="spp_lebih" value="lebih">
+            <label class="form-check-label mr-2" for="spp_lebih">Lebih dari Rp 375.000,- (Rp</label>
+            <input type="number" id="f10_infaq_spp_lebih" class="form-control form-control-sm w-50" placeholder="Isi nominal" min="375001"> )
+          </div>
+        </div>
+        <div class="form-group mb-4">
+          <label class="font-weight-bold text-success">4. Membayar Uang Seragam:</label>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_uang_seragam" id="seragam_putri" value="1705000"><label class="form-check-label" for="seragam_putri">Putri : Rp 1.705.000,-</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="f10_uang_seragam" id="seragam_putra" value="1485000"><label class="form-check-label" for="seragam_putra">Putra : Rp 1.485.000,-</label></div>
+        </div>
+        <div class="card bg-light border-0 p-3 mt-4 text-center">
+          <p class="small text-muted mb-0"><i class="fas fa-print"></i> Lembar kesanggupan yang telah diisi akan dicetak pada akhir pendaftaran untuk dibubuhi <strong>Nama Terang & Tanda Tangan Orang Tua/Wali</strong> dan diserahkan saat daftar ulang.</p>
+        </div>
+      </div>
+
+      <div id="step11" class="step-content card card-custom p-4 mb-3 hidden">
+        <h5 class="font-weight-bold text-dark border-bottom pb-2 mb-4">11. Upload Berkas & Surat Pernyataan</h5>
+        <h6 class="font-weight-bold text-success mb-3">A. Unggah Bukti Pembayaran</h6>
+        <div class="alert alert-warning py-2 mb-4">
+          <i class="fas fa-info-circle"></i> <strong>Penting:</strong> Untuk meringankan sistem, Anda <strong>hanya perlu mengunggah Bukti Pembayaran</strong>.
+          <br><br>Dokumen lain (Fotokopi Akta, KK, dll) tidak perlu diunggah. Silakan bawa fotokopi dokumen tersebut beserta <strong>Cetak Formulir Pendaftaran</strong> saat tahap seleksi/tes fisik di sekolah.
+        </div>
+        <div class="row">
+          <div class="col-md-8 form-group mb-3">
+            <label class="font-weight-bold">Bukti Pembayaran Uang Pendaftaran <span class="text-danger">*Wajib</span></label>
+            <input type="file" id="u_bukti_pembayaran" class="form-control-file" accept=".pdf,.jpg,.jpeg,.png" required>
+            <small class="text-muted d-block mt-1">Format: PDF, JPG, atau PNG. Ukuran maksimal 2MB.</small>
+          </div>
+        </div>
+        <hr class="my-4">
+        <h6 class="font-weight-bold text-success mb-3">B. Surat Pernyataan</h6>
+        <div class="card bg-light mb-4">
+          <div class="card-body text-center">
+            <h6 class="font-weight-bold">SURAT PERNYATAAN</h6>
+            <p class="mb-3" style="font-size: 1.2rem;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+            <p class="text-justify mb-4">Segala puji bagi Allah, tidak ada yang berhak diibadahi kecuali Dia. Salam dan sholawat selalu tercurah kepada Nabi Muhammad, para sahabat, tabi'in, tabi'ut tabi'in serta pengikutnya yang setia sampai Yaumul Qiyaamah. Amma ba'du.</p>
+            <div class="border border-dark p-3 bg-white text-justify">
+              <strong>Dengan ini menyatakan bahwa:</strong><br>
+              Kami akan menerima secara ikhlas (tidak mengajukan pertanyaan dan gugatan) mengenai keputusan hasil tes Seleksi Penerimaan Murid Baru dan Mutasi SDIP Al-Madinah Nogosari Tahun Pelajaran 2027/2028 dan bersedia berperan aktif serta bertanggung jawab terhadap pendidikan anak.
+            </div>
+            <p class="text-justify mt-3">Demikian Surat Pernyataan ini kami buat dengan penuh kesadaran dan rasa penuh tanggung jawab. Hanya kepada Allah sajalah kami berharap dan bertawakal.</p>
+          </div>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="persetujuan_pernyataan" required style="transform: scale(1.5); margin-right: 10px;">
+          <label class="form-check-label font-weight-bold text-primary" for="persetujuan_pernyataan">Saya selaku Orang Tua/Wali menyetujui pernyataan di atas.</label>
+        </div>
+        <div class="text-right">
+          <button type="button" class="btn btn-success btn-lg" onclick="submitSeluruhData()"><i class="fas fa-paper-plane"></i> Kirim Formulir Pendaftaran</button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <button type="button" id="btnPrev" class="btn btn-secondary font-weight-bold" onclick="pindahStep(-1)" disabled>← Sebelumnya</button>
+        <button type="button" id="btnNext" class="btn btn-success font-weight-bold" onclick="pindahStep(1)">Selanjutnya →</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 5. ADMIN -->
+  <div id="pageAdmin" class="page-content hidden">
+    <div class="card card-custom p-3 mb-3 bg-white d-flex flex-row justify-content-between align-items-center">
+      <div>
+        <h5 class="font-weight-bold text-success mb-0" id="txtSapaanAdmin">Administrator</h5>
+        <small class="text-muted">Rekapan Data Pendaftar SPMB</small>
+      </div>
+      <button type="button" class="btn btn-outline-danger btn-sm no-print" onclick="prosesLogout()">Keluar</button>
+    </div>
+    <div class="card card-custom p-4 mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+        <div>
+          <h5 class="font-weight-bold mb-0">Daftar Calon Siswa</h5>
+          <small class="text-muted" id="lblJumlahRekap">Memuat data...</small>
+        </div>
+        <div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mr-1" onclick="muatRekapAdmin()">Muat Ulang</button>
+          <button type="button" class="btn btn-success btn-sm font-weight-bold" onclick="cetakRekapAdmin()">Cetak Rekapan</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm mb-0" style="font-size: 14px;">
+          <thead class="thead-light">
+            <tr><th style="width: 50px;">No</th><th>No Pendaftaran</th><th>Nama Calon Siswa</th><th>Nama Ayah</th><th>Asal TK</th><th class="no-print" style="width: 140px;">Aksi</th></tr>
+          </thead>
+          <tbody id="tabelRekapAdmin"><tr><td colspan="6" class="text-center text-muted">Memuat data...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="areaCetak" class="d-none d-print-block p-4">
+    <div class="text-center mb-4"><h3 class="font-weight-bold">SDIT AL-MADINAH NOGOSARI</h3><p>BUKTI PENDAFTARAN MURID BARU TA 2027/2028</p><hr style="border: 1px solid black;"></div>
+    <table class="table table-bordered">
+      <tr><td width="30%"><strong>Nomor Pendaftaran</strong></td><td id="c_no_daftar"></td></tr>
+      <tr><td><strong>Nama Lengkap Anak</strong></td><td id="c_nama_anak"></td></tr>
+      <tr><td><strong>NISN / NIK</strong></td><td id="c_nik_anak"></td></tr>
+      <tr><td><strong>Nama Orang Tua / Wali</strong></td><td id="c_nama_ortu"></td></tr>
+      <tr><td><strong>No. HP / WhatsApp</strong></td><td id="c_nohp_ortu"></td></tr>
+    </table>
+    <div class="mt-4"><p><strong>Lampiran Fisik yang Wajib Dibawa Saat Tes:</strong></p>
+      <ul><li>1 Lembar Cetak Bukti Pendaftaran ini</li><li>1 Lembar Fotokopi Akta Kelahiran</li><li>1 Lembar Fotokopi Kartu Keluarga (KK)</li><li>1 Lembar Fotokopi Bukti Pembayaran</li></ul>
+    </div>
+    <div class="row mt-5" style="margin-top: 80px !important;">
+      <div class="col-6 text-center"><p>Panitia SPMB,</p><br><br><br><p>( _______________________ )</p></div>
+      <div class="col-6 text-center"><p>Nogosari, ......................... 2026<br>Orang Tua / Wali Murid,</p><br><br><br><p>( <span id="c_ttd_ortu">...................................</span> )</p></div>
+    </div>
+  </div>
+
+  <div id="area-cetak-lengkap" style="display: none;">
+    <div class="cetak-header-dokumen cetak-bagian-blok">
+      <h2 class="cetak-judul-utama">FORMULIR DATA OBSERVASI CALON SISWA</h2>
+      <p class="cetak-judul-instansi">SDIT AL-MADINAH NOGOSARI</p>
+      <p class="cetak-judul-tahun">Tahun Ajaran 2027/2028</p>
+    </div>
+    <hr style="border: 1px solid black; margin: 12px 0 14px 0;">
+    <table width="100%" class="cetak-tabel cetak-tabel--ringkas cetak-bagian-blok" style="margin-bottom: 14px;">
+      <tr><td width="18%"><strong>No. Pendaftaran</strong></td><td width="32%">: <span id="pr-no-daftar" style="font-weight: bold;"></span></td><td width="15%"><strong>Jenjang Tujuan</strong></td><td width="35%">: <strong>SD</strong></td></tr>
+    </table>
+    <div class="cetak-bagian-blok">
+      <h4 class="cetak-judul-bagian">A. DATA CALON SISWA</h4>
+      <table width="100%" class="cetak-tabel" border="1" cellspacing="0" cellpadding="5" style="border-collapse: collapse;">
+        <tr><td width="20%">Nama Lengkap</td><td width="30%" id="pr-namaLengkap"></td><td width="20%">Nama Panggilan</td><td width="30%" id="pr-namaPanggilan"></td></tr>
+        <tr><td>NIK / No. KK</td><td><span id="pr-nik"></span> / <span id="pr-noKk"></span></td><td>Jenis Kelamin</td><td><span id="pr-jenisKelamin"></span></td></tr>
+        <tr><td>Tempat, Tgl Lahir</td><td><span id="pr-tempatLahir"></span>, <span id="pr-tanggalLahir"></span></td><td>Anak Ke</td><td><span id="pr-anakKe"></span> dari <span id="pr-jumlahSaudara"></span> bersaudara</td></tr>
+        <tr><td>Tinggi / Berat Badan</td><td><span id="pr-tinggiBadan"></span> cm / <span id="pr-beratBadan"></span> kg</td><td>Gol. Darah & Bahasa</td><td><span id="pr-golonganDarah"></span> | Bhs: <span id="pr-bahasaSehariHari"></span></td></tr>
+        <tr><td>Alamat Lengkap</td><td colspan="3"><span id="pr-alamat"></span>, RT/RW <span id="pr-rtRw"></span>, Kel. <span id="pr-kelurahan"></span>, Kec. <span id="pr-kecamatan"></span>, <span id="pr-kabupaten"></span> <span id="pr-kodepos"></span></td></tr>
+        <tr><td>Jarak & Tempat Tinggal</td><td><span id="pr-jarakSekolah"></span> | Bersama: <span id="pr-bertempatTinggalPada"></span></td><td>Info SD Dari</td><td><span id="pr-infoDari"></span></td></tr>
+        <tr><td>Prestasi / Bakat</td><td colspan="3">Sekolah: <span id="pr-prestasiSekolah"></span> | Luar: <span id="pr-prestasiLuar"></span></td></tr>
+        <tr><td>Kartu Kesejahteraan</td><td colspan="3"><span id="pr-kes-jenis"></span> - <span id="pr-kes-no"></span></td></tr>
+      </table>
+    </div>
+    <div class="cetak-bagian-blok">
+      <h4 class="cetak-judul-bagian">B. RIWAYAT, PENDIDIKAN & KONDISI ANAK</h4>
+      <table width="100%" class="cetak-tabel" border="1" cellspacing="0" cellpadding="5" style="border-collapse: collapse;">
+        <tr><td width="20%">Riwayat Kelahiran</td><td width="80%" colspan="3">Umur Kandungan: <span id="pr-umurKandunganBln"></span> bln <span id="pr-umurKandunganHari"></span> hari | Kelahiran: <span id="pr-jenisKelahiran"></span> | Alat Bantu: <span id="pr-alatBantuKelahiran"></span> | Berat: <span id="pr-beratLahir"></span> kg | Ket: <span id="pr-ketKelahiran"></span></td></tr>
+        <tr><td>Riwayat Medis & Alergi</td><td colspan="3">Penyakit: <span id="pr-riwayatPenyakit"></span> | Pernah Operasi: <span id="pr-pernahOperasi"></span> | Alergi: <span id="pr-alergi"></span> (<span id="pr-bentukAlergi"></span> / <span id="pr-makananAlergi"></span>)</td></tr>
+        <tr><td>Asal Pendidikan</td><td colspan="3">Masuk sbg: <span id="pr-masukSebagai"></span> | Asal Anak: <span id="pr-asalAnak"></span> | Nama Instansi: <span id="pr-namaTk"></span> (Lama: <span id="pr-lamaBelajar"></span>) | NISN: <span id="pr-nisn"></span></td></tr>
+        <tr><td>Data Pindahan (Jika Ada)</td><td colspan="3">Tgl Pindah: <span id="pr-pindahTgl"></span> | Dari Kelas: <span id="pr-pindahKelas"></span> | Kec/Kab: <span id="pr-pindahKec"></span> / <span id="pr-pindahKab"></span></td></tr>
+        <tr><td>Sosial & Domisili</td><td colspan="3">Pindah Domisili: <span id="pr-jmlPindah"></span> kali (<span id="pr-lokPindah"></span>) | Lama Tunggu TK: <span id="pr-lamaDitunggu"></span> | Preferensi Guru: <span id="pr-prefGuru"></span></td></tr>
+        <tr><td>Kemandirian & Kebiasaan</td><td colspan="3">Bantuan Toilet: <span id="pr-bantuanToilet"></span> | Teman Tidur: <span id="pr-temanTidur"></span> | Pendamping Belajar: <span id="pr-pendampingBelajar"></span> | Bantuan Makan: <span id="pr-bantuanMakan"></span></td></tr>
+        <tr><td>Les/Ekskul & Catatan</td><td colspan="3">Kegiatan Luar: <span id="pr-kegiatanLes"></span> <br> Catatan Ortu: <span id="pr-catatanKemandirian"></span></td></tr>
+      </table>
+    </div>
+    <div class="cetak-bagian-blok">
+      <h4 class="cetak-judul-bagian">C. DATA ORANG TUA / WALI & SAUDARA</h4>
+      <table width="100%" class="cetak-tabel" border="1" cellspacing="0" cellpadding="5" style="border-collapse: collapse;">
+        <thead><tr style="font-weight: bold; text-align: center; background-color: #fafafa;"><td width="16%">Keterangan</td><td width="42%">Data Ayah</td><td width="42%">Data Ibu</td></tr></thead>
+        <tbody>
+        <tr><td>Nama Lengkap</td><td id="pr-ayah-nama"></td><td id="pr-ibu-nama"></td></tr>
+        <tr><td>NIK & TTL</td><td><span id="pr-ayah-nik"></span><br><span id="pr-ayah-ttl"></span></td><td><span id="pr-ibu-nik"></span><br><span id="pr-ibu-ttl"></span></td></tr>
+        <tr><td>Pendidikan & Pekerjaan</td><td><span id="pr-ayah-pend"></span> / <span id="pr-ayah-kerja"></span></td><td><span id="pr-ibu-pend"></span> / <span id="pr-ibu-kerja"></span></td></tr>
+        <tr><td>Instansi & Jabatan</td><td><span id="pr-ayah-instansi"></span> - <span id="pr-ayah-jabatan"></span></td><td><span id="pr-ibu-instansi"></span> - <span id="pr-ibu-jabatan"></span></td></tr>
+        <tr><td>Alamat Kerja & Jarak</td><td><span id="pr-ayah-almInstansi"></span> (<span id="pr-ayah-jarak"></span>)</td><td><span id="pr-ibu-almInstansi"></span> (<span id="pr-ibu-jarak"></span>)</td></tr>
+        <tr><td>Status Tinggal & Bhs</td><td><span id="pr-ayah-statusTinggal"></span> | Bhs: <span id="pr-ayah-bhs"></span></td><td><span id="pr-ibu-statusTinggal"></span> | Bhs: <span id="pr-ibu-bhs"></span></td></tr>
+        <tr><td>Penghasilan & Quran</td><td>Gaji: <span id="pr-ayah-gaji"></span> | Quran: <span id="pr-ayah-quran"></span></td><td>Gaji: <span id="pr-ibu-gaji"></span> | Quran: <span id="pr-ibu-quran"></span></td></tr>
+        <tr><td>No. HP / WA</td><td id="pr-ayah-hp"></td><td id="pr-ibu-hp"></td></tr>
+        <tr><td>Data Wali</td><td colspan="2" style="padding-left: 8px;">
+          <strong>Nama:</strong> <span id="pr-wali-nama"></span> (<span id="pr-wali-hub"></span>)<br>
+          <strong>NIK & TTL:</strong> <span id="pr-wali-nik"></span> | <span id="pr-wali-ttl"></span><br>
+          <strong>Pend & Pekerjaan:</strong> <span id="pr-wali-pend"></span> / <span id="pr-wali-kerja"></span><br>
+          <strong>No. HP & Alamat:</strong> <span id="pr-wali-hp"></span> | <span id="pr-wali-alamat"></span> (Kerja: <span id="pr-wali-almInstansi"></span>)
+        </td></tr>
+        <tr><td>Data Saudara</td><td colspan="2" id="pr-saudara-list" style="padding-left: 8px;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cetak-bagian-blok">
+      <h4 class="cetak-judul-bagian">D. MOTIVASI KELUARGA & ADMINISTRASI</h4>
+      <table width="100%" class="cetak-tabel cetak-tabel--dua-kolom" border="1" cellspacing="0" cellpadding="5" style="border-collapse: collapse;">
+        <tr><td width="22%">Alasan Masuk</td><td width="78%" id="pr-alasanMasuk"></td></tr>
+        <tr><td>Harapan Pendidikan</td><td id="pr-harapanPendidikan"></td></tr>
+        <tr><td>Waktu Pendampingan Anak</td><td id="pr-waktuPendampingan"></td></tr>
+        <tr><td>Kebiasaan Agama di Rumah</td><td id="pr-kebiasaanAgama"></td></tr>
+        <tr><td>Sikap Jika Anak Menolak</td><td id="pr-sikapMenolak"></td></tr>
+        <tr><td>Peran Ortu dlm Pendidikan</td><td id="pr-peranOrtu"></td></tr>
+        <tr><td>Pengaruh Dominan di Rumah</td><td id="pr-pengaruhDiRumah"></td></tr>
+        <tr><td>Kesiapan Hadir & Kerja Sama</td><td id="pr-kesiapanHadir"></td></tr>
+        <tr><td>Saran & Kritik</td><td id="pr-saranKritik"></td></tr>
+        <tr><td>Kesanggupan Infaq</td><td>Pengembangan: <span id="pr-infaqPengembangan"></span> | Sarana: <span id="pr-infaqSarana"></span> | SPP: <span id="pr-infaqSpp"></span> | Seragam: <span id="pr-uangSeragam"></span></td></tr>
+      </table>
+    </div>
+    <div class="cetak-bagian-blok cetak-blok-ttd">
+      <table width="100%" class="cetak-tabel cetak-tabel--ringkas" style="margin-top: 18px;">
+        <tr>
+          <td width="50%" style="text-align: center;">Tim Observasi<br><br><br><br><br>( .................................................. )</td>
+          <td width="50%" style="text-align: center;">Nogosari, .................................... 2026<br>Orang Tua / Wali Calon Siswa<br><br><br><br><br>( <span id="pr-ttd-ortu"></span> )</td>
+        </tr>
+      </table>
+    </div>
+    <div class="cetak-halaman-pernyataan">
+      <div class="cetak-bagian-blok" style="text-align: center; margin-bottom: 24px;"><h3 class="cetak-judul-pernyataan">SURAT PERNYATAAN ORANG TUA / WALI</h3></div>
+      <p style="text-align: center; font-weight: 700; margin-bottom: 18px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <p style="text-align: justify; margin-bottom: 20px;">Segala puji bagi Allah, tidak ada yang berhak diibadahi kecuali Dia. Salam dan sholawat selalu tercurah kepada Nabi Muhammad, para sahabat, tabi'in, tabi'ut tabi'in serta pengikutnya yang setia sampai Yaumul Qiyaamah. Amma ba'du.</p>
+      <p style="margin-bottom: 10px;">Yang bertanda tangan di bawah ini:</p>
+      <table class="cetak-tabel cetak-tabel--ringkas cetak-bagian-blok" style="width: 100%; margin-bottom: 18px;">
+        <tr><td style="width: 25%;">Nama Orang Tua / Wali</td><td style="width: 2%;">:</td><td id="pr-pernyataan-namaOrtu" style="font-weight: bold;"></td></tr>
+        <tr><td>Nomor HP / WA</td><td>:</td><td id="pr-pernyataan-noHp"></td></tr>
+        <tr><td style="vertical-align: top;">Alamat Domisili</td><td style="vertical-align: top;">:</td><td id="pr-pernyataan-alamat" style="text-align: justify;"></td></tr>
+      </table>
+      <p style="margin-bottom: 10px;">Adalah benar orang tua / wali dari calon siswa:</p>
+      <table class="cetak-tabel cetak-tabel--ringkas cetak-bagian-blok" style="width: 100%; margin-bottom: 18px;">
+        <tr><td style="width: 25%;">Nama Calon Siswa</td><td style="width: 2%;">:</td><td id="pr-pernyataan-namaSiswa" style="font-weight: bold;"></td></tr>
+        <tr><td>Nomor Pendaftaran</td><td>:</td><td id="pr-pernyataan-noDaftar"></td></tr>
+      </table>
+      <div class="cetak-kotak-pernyataan" style="border: 1px solid black; padding: 15px; text-align: justify; margin-bottom: 20px;">
+        <strong>Dengan ini menyatakan bahwa:</strong><br><br>
+        Kami akan menerima secara ikhlas (tidak mengajukan pertanyaan dan gugatan) mengenai keputusan hasil tes Seleksi Penerimaan Murid Baru dan Mutasi SDIP Al-Madinah Nogosari Tahun Pelajaran 2027/2028 dan bersedia berperan aktif serta bertanggung jawab terhadap pendidikan anak.
+      </div>
+      <p style="text-align: justify; margin-bottom: 40px;">Demikian Surat Pernyataan ini kami buat dengan penuh kesadaran dan rasa penuh tanggung jawab. Hanya kepada Allah sajalah kami berharap dan bertawakal.</p>
+      <table class="cetak-tabel cetak-tabel--ringkas cetak-bagian-blok" style="width: 100%; margin-top: 24px;">
+        <tr><td style="width: 50%;"></td><td style="width: 50%; text-align: center;">
+          Nogosari, .................................... 2026<br>Yang Membuat Pernyataan,<br>Orang Tua / Wali Calon Siswa<br><br><br><br><br>
+          ( <span id="pr-pernyataan-ttdOrtu" style="font-weight: bold; text-decoration: underline;"></span> )
+        </td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="area-cetak-rekap" style="display: none; font-family: Arial, sans-serif; font-size: 11pt;">
+    <div style="text-align: center; margin-bottom: 16px;">
+      <h3 style="margin: 0; font-weight: bold;">SDIP AL-MADINAH NOGOSARI</h3>
+      <p style="margin: 4px 0 0 0;">REKAPAN DATA PENDAFTAR SPMB TA 2027/2028</p>
+      <p style="margin: 4px 0 0 0; font-size: 10pt;" id="rekap-tanggal-cetak"></p>
+    </div>
+    <table width="100%" border="1" cellspacing="0" cellpadding="6" style="border-collapse: collapse;">
+      <thead><tr style="background-color: #f0f0f0; text-align: center;"><th style="width: 40px;">No</th><th>No Pendaftaran</th><th>Nama Calon Siswa</th><th>Nama Ayah</th><th>Asal TK</th></tr></thead>
+      <tbody id="tabelCetakRekap"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Supabase JS (UMD) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-errors.js"></script>
+<script>
+  // Email admin: buat di Supabase Auth, lalu samakan dengan nilai di bawah.
+  const ADMIN_EMAIL = 'admin@almadinah-nogosari.sch.id';
+  const sb = getSupabaseClient();
+
+  async function rpcCall(functionName, params, stepLabel) {
+    const { data, error } = await sb.rpc(functionName, params);
+    const result = SupabaseUi.describeResult(error, data);
+    if (!result.ok) {
+      throw new Error((stepLabel ? stepLabel + ': ' : '') + result.message);
+    }
+    return data;
+  }
+
+  var currentWali = null;
+  var existingNoPendaftaran = "";
+
+  function bukaPage(pageName) {
+    var daftarHalaman = ['pageLanding', 'pageLogin', 'pageSignup', 'pageDashboard', 'pageAdmin'];
+    daftarHalaman.forEach(function(id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    var target = document.getElementById('page' + pageName);
+    if (target) target.classList.remove('hidden');
+    var wrap = document.getElementById('appContainer');
+    if (wrap) wrap.style.maxWidth = (pageName === 'Admin') ? '960px' : '500px';
+  }
+
+  async function prosesDaftar() {
+    var namaWali = document.getElementById('regNamaWali').value.trim();
+    var namaSiswa = document.getElementById('regNamaSiswa').value.trim();
+    var noWa = document.getElementById('regNoWa').value.trim();
+    var username = document.getElementById('regUsername').value.trim();
+    var password = document.getElementById('regPassword').value.trim();
+
+    if (!namaWali || !namaSiswa || !noWa || !username || !password) { alert("Mohon lengkapi seluruh kolom pendaftaran!"); return; }
+    if (username.toLowerCase() === "admin") { alert("Username tidak tersedia. Silakan gunakan username lain."); return; }
+
+    var btn = document.querySelector('#pageSignup button');
+    btn.innerText = "Memproses..."; btn.disabled = true;
+
+    const { data, error } = await sb.rpc('rpc_signup', {
+      p_nama_wali: namaWali, p_username: username, p_password: password, p_no_wa: noWa, p_nama_siswa: namaSiswa
+    });
+
+    btn.innerText = "Daftar Akun"; btn.disabled = false;
+    const signupResult = SupabaseUi.describeResult(error, data);
+    if (!signupResult.ok) { alert("Gagal daftar: " + signupResult.message); return; }
+    alert(data.message);
+    if (data.success) bukaPage('Login');
+  }
+
+  async function prosesLogin() {
+    var user = document.getElementById('loginUsername').value.trim();
+    var pass = document.getElementById('loginPassword').value.trim();
+    if (!user || !pass) { alert("Username dan Password wajib diisi!"); return; }
+
+    var btn = document.querySelector('#pageLogin button');
+    btn.innerText = "Memverifikasi..."; btn.disabled = true;
+
+    try {
+      if (user.toLowerCase() === 'admin') {
+        const { error } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: pass });
+        btn.innerText = "Masuk"; btn.disabled = false;
+        if (error) {
+          alert("Login admin gagal: " + SupabaseUi.formatSupabaseError(error, null));
+          return;
+        }
+        currentWali = { isAdmin: true };
+        document.getElementById('txtSapaanAdmin').innerText = "Ahlan wa Sahlan, Administrator";
+        bukaPage('Admin');
+        muatRekapAdmin();
+        return;
+      }
+
+      const { data, error } = await sb.rpc('rpc_login', { p_username: user, p_password: pass });
+      btn.innerText = "Masuk"; btn.disabled = false;
+      const loginResult = SupabaseUi.describeResult(error, data);
+      if (!loginResult.ok) { alert(loginResult.message); return; }
+
+      currentWali = data;
+      document.getElementById('txtSapaan').innerText = "Ahlan wa Sahlan, " + data.namaWali;
+      document.getElementById('txtNamaAnak').innerText = data.namaSiswa;
+      bukaPage('Dashboard');
+      cekDanIsiDataFormulir();
+    } catch (e) {
+      btn.innerText = "Masuk"; btn.disabled = false;
+      alert("Error: " + e.message);
+    }
+  }
+
+  var currentStep = 1;
+  var totalStep = 11;
+
+  function getVal(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+  function getRadio(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+
+  var judulTahap = [
+    "Data Diri Calon Murid", "Kesejahteraan Calon Murid", "Data Ayah",
+    "Data Ibu", "Data Wali", "Data Saudara", "Asal Pendidikan Murid",
+    "Data Perkembangan Anak", "Latar Belakang Motivasi",
+    "Kesanggupan Administrasi", "Upload Data & Selesai"
+  ];
+
+  function pindahStep(direction) {
+    var stepSekarang = document.getElementById('step' + currentStep);
+    if (stepSekarang) stepSekarang.classList.add('hidden');
+    currentStep += direction;
+    if (currentStep < 1) currentStep = 1;
+    if (currentStep > totalStep) currentStep = totalStep;
+    var stepBaru = document.getElementById('step' + currentStep);
+    if (stepBaru) stepBaru.classList.remove('hidden');
+
+    var persen = Math.round((currentStep / totalStep) * 100);
+    var progressBar = document.getElementById('progressBar');
+    if (progressBar) progressBar.style.width = persen + '%';
+    var lblProgres = document.getElementById('lblProgresBadges');
+    if (lblProgres) lblProgres.innerText = persen + '%';
+    var lblJudul = document.getElementById('lblJudulTahap');
+    if (lblJudul) lblJudul.innerText = "Tahap " + currentStep + " dari " + totalStep + ": " + judulTahap[currentStep - 1];
+
+    var btnPrev = document.getElementById('btnPrev');
+    if (btnPrev) btnPrev.disabled = (currentStep === 1);
+    var btnNext = document.getElementById('btnNext');
+    if (btnNext) {
+      if (currentStep === totalStep) { btnNext.style.display = 'none'; }
+      else { btnNext.style.display = 'inline-block'; btnNext.innerText = "Selanjutnya →"; btnNext.className = "btn btn-success font-weight-bold"; }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function prosesLogout() {
+    try { await sb.auth.signOut(); } catch (e) {}
+    currentWali = null; currentStep = 1; existingNoPendaftaran = "";
+    document.body.classList.remove('print-rekap');
+    var wrapNo = document.getElementById('txtNoDaftarWrap');
+    if (wrapNo) wrapNo.classList.add('d-none');
+    bukaPage('Landing');
+  }
+
+  function tampilkanNoPendaftaran(nomor) {
+    existingNoPendaftaran = nomor || "";
+    var wrap = document.getElementById('txtNoDaftarWrap');
+    var txt = document.getElementById('txtNoDaftar');
+    if (existingNoPendaftaran && wrap && txt) { txt.innerText = existingNoPendaftaran; wrap.classList.remove('d-none'); }
+  }
+
+  async function submitSeluruhData() {
+    var checkboxPernyataan = document.getElementById('persetujuan_pernyataan');
+    if (checkboxPernyataan && !checkboxPernyataan.checked) {
+      alert("Mohon centang kotak persetujuan pada Surat Pernyataan terlebih dahulu sebelum mengirim formulir.");
+      return;
+    }
+    var fileInput = document.getElementById('u_bukti_pembayaran');
+    if (!fileInput || fileInput.files.length === 0) {
+      alert("Mohon unggah Bukti Pembayaran terlebih dahulu.");
+      return;
+    }
+
+    var btnSubmit = document.querySelector('button[onclick="submitSeluruhData()"]');
+    var btnNext = document.getElementById('btnNext');
+    var originalTextSubmit = btnSubmit ? btnSubmit.innerHTML : "";
+    if (btnSubmit) { btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sedang Memproses & Mengirim Data...'; btnSubmit.disabled = true; }
+    if (btnNext) btnNext.disabled = true;
+
+    try {
+      let arraySaudara = [];
+      let inputNamaSaudara = document.getElementsByName("nama_saudara[]");
+      let inputJkSaudara = document.getElementsByName("jk_saudara[]");
+      let inputSekolahSaudara = document.getElementsByName("sekolah_saudara[]");
+      for (let i = 0; i < inputNamaSaudara.length; i++) {
+        if (inputNamaSaudara[i].value.trim() !== "") {
+          arraySaudara.push({
+            namaLengkap: inputNamaSaudara[i].value,
+            jenisKelamin: inputJkSaudara[i] ? inputJkSaudara[i].value : '',
+            sekolah: inputSekolahSaudara[i] ? inputSekolahSaudara[i].value : '',
+            tempatLahir: "", tanggalLahir: "", keterangan: ""
+          });
+        }
+      }
+
+      var jalan = getVal("f1_alamat"), rtrw = getVal("f1_rt_rw"), kel = getVal("f1_kelurahan"),
+          kec = getVal("f1_kecamatan"), kab = getVal("f1_kabupaten"), pos = getVal("f1_kodepos");
+      var gabungAlamat = jalan;
+      if (rtrw) gabungAlamat += " RT/RW " + rtrw;
+      if (kel) gabungAlamat += ", Kel. " + kel;
+      if (kec) gabungAlamat += ", Kec. " + kec;
+      if (kab) gabungAlamat += ", " + kab;
+      if (pos) gabungAlamat += " " + pos;
+
+      var dataPendaftaran = {
+        idAkun: currentWali ? (currentWali.idAkun) : null,
+        namaLengkap: getVal('f1_nama_lengkap'), namaPanggilan: getVal('f1_nama_panggilan'),
+        nik: getVal('f1_nik'), noKk: getVal('f1_no_kk'), jenisKelamin: getVal('f1_jk'),
+        tempatLahir: getVal('f1_tempat_lahir'), tanggalLahir: getVal('f1_tgl_lahir'),
+        anakKe: getVal("f1_anak_ke"), jumlahSaudara: getVal("f1_jml_saudara"),
+        alamat: jalan, rtRw: rtrw, kelurahan: kel, kecamatan: kec, kabupaten: kab, kodepos: pos,
+        alamatLengkap: gabungAlamat,
+        jarakSekolah: getVal("f1_jarak"), modeTransportasi: getVal("f1_transportasi"),
+        tinggiBadan: getVal("f1_tinggi"), beratBadan: getVal("f1_berat"), bahasaSehariHari: getVal("f1_bahasa"),
+        golonganDarah: getVal("f1_goldar"), penyakit: getVal("f1_penyakit"),
+        prestasiSekolah: getVal("f1_prestasi_sekolah"), prestasiLuar: getVal("f1_prestasi_luar"),
+        bertempatTinggalPada: getVal("f1_tempat_tinggal"), mengetahuiSdDari: getVal("f1_info_dari"),
+
+        kesejahteraan: { jenis: getVal("f2_jenis_kartu"), noKartu: getVal("f2_no_kartu") },
+
+        ayah: {
+          statusHidup: getRadio("f3_status_hidup_ayah"), namaLengkap: getVal("f3_nama_ayah"), nik: getVal("f3_nik_ayah"),
+          tempatLahir: getVal("f3_tempat_lahir_ayah"), tanggalLahir: getVal("f3_tgl_lahir_ayah"),
+          pendidikan: getVal("f3_pendidikan_ayah"), pekerjaan: getVal("f3_pekerjaan_ayah"), instansi: getVal("f3_instansi_ayah"),
+          jabatan: getVal("f3_jabatan_ayah"), alamatInstansi: getVal("f3_alamat_instansi_ayah"), noHp: getVal("f3_no_hp_ayah"),
+          jarakInstansi: getVal("f3_jarak_kerja_ayah"), penghasilan: getVal("f3_penghasilan_ayah"),
+          statusTinggal: getVal("f3_status_tinggal_ayah"), bahasa: getVal("f3_bahasa_ayah"), bacaQuran: getVal("f3_baca_quran_ayah")
+        },
+        ibu: {
+          statusHidup: getRadio("f4_status_hidup_ibu"), namaLengkap: getVal("f4_nama_ibu"), nik: getVal("f4_nik_ibu"),
+          tempatLahir: getVal("f4_tempat_lahir_ibu"), tanggalLahir: getVal("f4_tgl_lahir_ibu"),
+          pendidikan: getVal("f4_pendidikan_ibu"), pekerjaan: getVal("f4_pekerjaan_ibu"), instansi: getVal("f4_instansi_ibu"),
+          jabatan: getVal("f4_jabatan_ibu"), alamatInstansi: getVal("f4_alamat_instansi_ibu"), noHp: getVal("f4_no_hp_ibu"),
+          jarakInstansi: getVal("f4_jarak_kerja_ibu"), penghasilan: getVal("f4_penghasilan_ibu"),
+          statusTinggal: getVal("f4_status_tinggal_ibu"), bahasa: getVal("f4_bahasa_ibu"), bacaQuran: getVal("f4_baca_quran_ibu")
+        },
+        wali: {
+          namaLengkap: getVal("f5_nama_wali"), nik: getVal("f5_nik_wali"), tempatLahir: getVal("f5_tempat_lahir"),
+          tanggalLahir: getVal("f5_tanggal_lahir"), pendidikan: getVal("f5_pendidikan_wali"), pekerjaan: getVal("f5_pekerjaan_wali"),
+          alamatInstansi: getVal("f5_alamat_instansi"), noHp: getVal("f5_no_hp_wali"),
+          alamatTinggal: getVal("f5_alamat_tempat_tinggal"), hubungan: getVal("f5_hubungan_wali")
+        },
+        saudara: arraySaudara,
+        asalPendidikan: {
+          masukSebagai: getVal("f7_masuk_sebagai"), asalAnak: getVal("f7_asal_anak"), namaTk: getVal("f7_nama_tk"),
+          lamaBelajar: getVal("f7_lama_belajar"), sekolahAsal: getVal("f7_pindahan_nama_sekolah"),
+          kecamatan: getVal("f7_pindahan_kecamatan"), kabupaten: getVal("f7_pindahan_kabkota"),
+          tanggalPindah: getVal("f7_pindahan_tanggal"), dariKelas: getVal("f7_pindahan_kelas"), nisn: getVal("f7_pindahan_nisn")
+        },
+        perkembanganAnak: {
+          umurKandunganBln: getVal("a_umur_kandungan_bln"), umurKandunganHari: getVal("a_umur_kandungan_hari"),
+          jenisKelahiran: getVal("a_jenis_kelahiran"), alatBantuKelahiran: getVal("a_kelahiran_alat_bantu"),
+          beratLahir: getVal("a_berat_lahir_kg"), ketKelahiran: getVal("a_keterangan_kelahiran"),
+          riwayatPenyakit: getCheckboxValues("b_riwayat_penyakit"), riwayatPenyakitLain: getVal("b_riwayat_penyakit_lain"),
+          pernahOperasi: getVal("b_pernah_operasi"), alergi: getVal("b_penyakit_alergi"),
+          bentukAlergi: getVal("b_bentuk_alergi"), makananAlergi: getVal("b_makanan_alergi"),
+          jumlahPindah: getVal("c_pindah_domisili_jml"), lokasiPindah: getVal("c_pindah_domisili_lok"),
+          lamaDitunggu: getVal("c_lama_ditunggu_tk"), preferensiGuru: getVal("c_preferensi_guru"),
+          bantuanToilet: getVal("c_bantuan_toilet"), temanTidur: getVal("c_teman_tidur"),
+          pendampingBelajar: getVal("c_pendamping_belajar"), bantuanMakan: getVal("c_bantuan_makan"),
+          kegiatanLes: getCheckboxValues("c_kegiatan_ekskul"), kegiatanLesLain: getVal("c_kegiatan_ekskul_lain"),
+          catatanKemandirian: getVal("c_catatan_kemandirian")
+        },
+        motivasi: {
+          alasanMasuk: getVal("q1_latar_belakang"), harapanPendidikan: getVal("q2_harapan_pendidikan"),
+          waktuPendampingan: getVal("q3_waktu_pendidikan"), kebiasaanAgama: getVal("q4_kebiasaan_baik"),
+          sikapMenolak: getVal("q5_sikap_menolak"), peranOrtu: getVal("q6_peran_ortu"),
+          pengaruhSelainOrtu: getVal("q7_pengaruh_di_rumah"), kesiapanHadir: getVal("q8_kesiapan_hadir"),
+          saranKritik: getVal("q9_saran_kritik")
+        },
+        infaqPengembangan: getRadio("f10_infaq_pengembangan"), infaqPengembanganLebih: getVal('f10_infaq_pengembangan_lebih'),
+        infaqSarana: getRadio("f10_infaq_sarana"), infaqSpp: getRadio("f10_infaq_spp"),
+        infaqSppLebih: getVal('f10_infaq_spp_lebih'), uangSeragam: getRadio("f10_uang_seragam")
+      };
+
+      if (!dataPendaftaran.idAkun) throw new Error("Sesi login tidak ditemukan. Silakan login ulang.");
+
+      const resDiri = await rpcCall('rpc_simpan_data_diri', { p_id_akun: dataPendaftaran.idAkun, p_payload: dataPendaftaran }, 'Data Diri');
+      const idCalonMurid = resDiri.idCalonMurid;
+      const nomorPendaftaran = resDiri.nomorPendaftaran;
+
+      await rpcCall('rpc_simpan_kesejahteraan', { p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.kesejahteraan }, 'Kesejahteraan');
+      await rpcCall('rpc_simpan_ortu', { p_tabel: 'data_ayah', p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.ayah }, 'Data Ayah');
+      await rpcCall('rpc_simpan_ortu', { p_tabel: 'data_ibu', p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.ibu }, 'Data Ibu');
+      await rpcCall('rpc_simpan_wali', { p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.wali }, 'Data Wali');
+      await rpcCall('rpc_simpan_saudara', { p_id_calon_murid: idCalonMurid, p_list: dataPendaftaran.saudara }, 'Data Saudara');
+      await rpcCall('rpc_simpan_asal_pendidikan', { p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.asalPendidikan }, 'Asal Pendidikan');
+      await rpcCall('rpc_simpan_perkembangan', { p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.perkembanganAnak }, 'Perkembangan Anak');
+      await rpcCall('rpc_simpan_motivasi', { p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran.motivasi }, 'Motivasi');
+      await rpcCall('rpc_simpan_administrasi', { p_id_calon_murid: idCalonMurid, p_payload: dataPendaftaran }, 'Administrasi');
+
+      const file = fileInput.files[0];
+      const path = nomorPendaftaran + '_' + Date.now() + '_' + file.name;
+      const { error: upErr } = await sb.storage.from('berkas-ppdb').upload(path, file, { upsert: true });
+      if (!upErr) {
+        await rpcCall('rpc_simpan_berkas', { p_id_calon_murid: idCalonMurid, p_path: path }, 'Metadata berkas');
+      } else {
+        throw new Error('Upload bukti pembayaran gagal: ' + SupabaseUi.formatSupabaseError(upErr, null));
+      }
+
+      dataPendaftaran.nomorPendaftaran = nomorPendaftaran;
+      dataPendaftaran.noPendaftaran = nomorPendaftaran;
+      tampilkanNoPendaftaran(nomorPendaftaran);
+      cetakFormulir(dataPendaftaran);
+      bukaPage('Dashboard');
+      alert("Alhamdulillah, pendaftaran berhasil!\nNomor Pendaftaran Anda: " + nomorPendaftaran);
+
+    } catch (err) {
+      console.error(err);
+      alert("Terjadi kesalahan: " + err.message);
+    } finally {
+      if (btnSubmit) { btnSubmit.innerHTML = originalTextSubmit; btnSubmit.disabled = false; }
+      if (btnNext) btnNext.disabled = false;
+    }
+  }
+
+  function getCheckboxValues(namaElemen) {
+    let checkboxes = document.querySelectorAll(`input[name="${namaElemen}"]:checked`);
+    let values = [];
+    checkboxes.forEach(function(cb) { values.push(cb.value); });
+    return values.join(", ");
+  }
+
+  function formatJarak(val) {
+    if (!val) return "-";
+    var str = val.toString().trim();
+    if (str === "") return "-";
+    if (str.toLowerCase().endsWith("km")) return str;
+    return str + " km";
+  }
+
+  function formatBool(val) {
+    if (val === true || val === "true" || val === "TRUE") return "Ya";
+    if (val === false || val === "false" || val === "FALSE") return "Tidak";
+    return val;
+  }
+
+  function cetakFormulir(data) {
+    if (!data) return;
+    function setT(id, value) {
+      var element = document.getElementById(id);
+      if (element) element.innerText = (value && value.toString().trim() !== "") ? value : "-";
+    }
+
+    document.getElementById('c_no_daftar').innerText = data.nomorPendaftaran;
+    document.getElementById('c_nama_anak').innerText = data.namaLengkap;
+    document.getElementById('c_nik_anak').innerText = data.nik;
+    document.getElementById('c_nama_ortu').innerText = data.ayah ? data.ayah.namaLengkap : '-';
+    document.getElementById('c_nohp_ortu').innerText = data.ayah ? data.ayah.noHp : '-';
+    document.getElementById('c_ttd_ortu').innerText = data.ayah ? data.ayah.namaLengkap : 'Orang Tua';
+
+    setT('pr-pernyataan-namaOrtu', data.ayah ? data.ayah.namaLengkap : '-');
+    setT('pr-pernyataan-noHp', data.ayah ? data.ayah.noHp : '-');
+    setT('pr-pernyataan-alamat', data.alamatLengkap || '-');
+    setT('pr-pernyataan-namaSiswa', data.namaLengkap);
+    setT('pr-pernyataan-noDaftar', data.nomorPendaftaran);
+    setT('pr-pernyataan-ttdOrtu', data.ayah ? data.ayah.namaLengkap : 'Orang Tua / Wali');
+
+    setT('pr-no-daftar', data.nomorPendaftaran);
+    setT('pr-namaLengkap', data.namaLengkap); setT('pr-namaPanggilan', data.namaPanggilan);
+    setT('pr-jenisKelamin', data.jenisKelamin); setT('pr-nik', data.nik); setT('pr-noKk', data.noKk);
+    setT('pr-tempatLahir', data.tempatLahir); setT('pr-tanggalLahir', data.tanggalLahir);
+    setT('pr-anakKe', data.anakKe);
+    var totalBersaudara = (parseInt(data.jumlahSaudara) || 0) + 1;
+    setT('pr-jumlahSaudara', totalBersaudara);
+    setT('pr-tinggiBadan', data.tinggiBadan); setT('pr-beratBadan', data.beratBadan);
+    setT('pr-alamat', data.alamat); setT('pr-rtRw', data.rtRw); setT('pr-kelurahan', data.kelurahan);
+    setT('pr-kecamatan', data.kecamatan); setT('pr-kabupaten', data.kabupaten); setT('pr-kodepos', data.kodepos);
+    setT('pr-jarakSekolah', formatJarak(data.jarakSekolah)); setT('pr-bertempatTinggalPada', data.bertempatTinggalPada);
+    setT('pr-bahasaSehariHari', data.bahasaSehariHari); setT('pr-golonganDarah', data.golonganDarah);
+    setT('pr-prestasiSekolah', data.prestasiSekolah); setT('pr-prestasiLuar', data.prestasiLuar);
+    setT('pr-infoDari', data.mengetahuiSdDari);
+
+    if (data.kesejahteraan) { setT('pr-kes-jenis', data.kesejahteraan.jenis); setT('pr-kes-no', data.kesejahteraan.noKartu); }
+
+    if (data.ayah) {
+      setT('pr-ayah-nama', data.ayah.namaLengkap); setT('pr-ayah-nik', data.ayah.nik);
+      setT('pr-ayah-ttl', data.ayah.tempatLahir + ", " + data.ayah.tanggalLahir);
+      setT('pr-ayah-pend', data.ayah.pendidikan); setT('pr-ayah-kerja', data.ayah.pekerjaan);
+      setT('pr-ayah-instansi', data.ayah.instansi); setT('pr-ayah-jabatan', data.ayah.jabatan);
+      setT('pr-ayah-almInstansi', data.ayah.alamatInstansi); setT('pr-ayah-jarak', formatJarak(data.ayah.jarakInstansi));
+      setT('pr-ayah-statusTinggal', data.ayah.statusTinggal); setT('pr-ayah-bhs', data.ayah.bahasa);
+      setT('pr-ayah-hp', data.ayah.noHp); setT('pr-ayah-gaji', data.ayah.penghasilan); setT('pr-ayah-quran', data.ayah.bacaQuran);
+      setT('pr-ttd-ortu', data.ayah.namaLengkap);
+    }
+    if (data.ibu) {
+      setT('pr-ibu-nama', data.ibu.namaLengkap); setT('pr-ibu-nik', data.ibu.nik);
+      setT('pr-ibu-ttl', data.ibu.tempatLahir + ", " + data.ibu.tanggalLahir);
+      setT('pr-ibu-pend', data.ibu.pendidikan); setT('pr-ibu-kerja', data.ibu.pekerjaan);
+      setT('pr-ibu-instansi', data.ibu.instansi); setT('pr-ibu-jabatan', data.ibu.jabatan);
+      setT('pr-ibu-almInstansi', data.ibu.alamatInstansi); setT('pr-ibu-jarak', formatJarak(data.ibu.jarakInstansi));
+      setT('pr-ibu-statusTinggal', data.ibu.statusTinggal); setT('pr-ibu-bhs', data.ibu.bahasa);
+      setT('pr-ibu-hp', data.ibu.noHp); setT('pr-ibu-gaji', data.ibu.penghasilan); setT('pr-ibu-quran', data.ibu.bacaQuran);
+    }
+    if (data.wali) {
+      setT('pr-wali-nama', data.wali.namaLengkap); setT('pr-wali-hub', data.wali.hubungan);
+      setT('pr-wali-nik', data.wali.nik); setT('pr-wali-ttl', data.wali.tempatLahir + ", " + data.wali.tanggalLahir);
+      setT('pr-wali-pend', data.wali.pendidikan); setT('pr-wali-kerja', data.wali.pekerjaan);
+      setT('pr-wali-almInstansi', data.wali.alamatInstansi); setT('pr-wali-alamat', data.wali.alamatTinggal);
+      setT('pr-wali-hp', data.wali.noHp);
+    }
+
+    var elSaudara = document.getElementById('pr-saudara-list');
+    if (elSaudara) {
+      if (data.saudara && data.saudara.length > 0) {
+        var listHtml = "<ol style='margin: 0;'>";
+        data.saudara.forEach(function(s) { listHtml += "<li>" + s.namaLengkap + " (" + s.jenisKelamin + ") - " + s.sekolah + "</li>"; });
+        listHtml += "</ol>";
+        elSaudara.innerHTML = listHtml;
+      } else { elSaudara.innerHTML = "-"; }
+    }
+
+    if (data.asalPendidikan) {
+      setT('pr-masukSebagai', data.asalPendidikan.masukSebagai); setT('pr-asalAnak', data.asalPendidikan.asalAnak);
+      setT('pr-namaTk', data.asalPendidikan.namaTk || data.asalPendidikan.sekolahAsal);
+      setT('pr-lamaBelajar', data.asalPendidikan.lamaBelajar); setT('pr-nisn', data.asalPendidikan.nisn);
+      setT('pr-pindahTgl', data.asalPendidikan.tanggalPindah); setT('pr-pindahKelas', data.asalPendidikan.dariKelas);
+      setT('pr-pindahKec', data.asalPendidikan.kecamatan); setT('pr-pindahKab', data.asalPendidikan.kabupaten);
+    }
+
+    if (data.perkembanganAnak) {
+      setT('pr-umurKandunganBln', data.perkembanganAnak.umurKandunganBln);
+      setT('pr-umurKandunganHari', data.perkembanganAnak.umurKandunganHari);
+      setT('pr-jenisKelahiran', data.perkembanganAnak.jenisKelahiran);
+      setT('pr-alatBantuKelahiran', data.perkembanganAnak.alatBantuKelahiran);
+      setT('pr-beratLahir', data.perkembanganAnak.beratLahir); setT('pr-ketKelahiran', data.perkembanganAnak.ketKelahiran);
+      var riwayatData = data.perkembanganAnak.riwayatPenyakit;
+      var riwayatPenyakitStr = Array.isArray(riwayatData) ? riwayatData.join(", ") : (riwayatData || "");
+      if (data.perkembanganAnak.riwayatPenyakitLain) riwayatPenyakitStr += (riwayatPenyakitStr ? ", " : "") + data.perkembanganAnak.riwayatPenyakitLain;
+      setT('pr-riwayatPenyakit', riwayatPenyakitStr);
+      var lesData = data.perkembanganAnak.kegiatanLes;
+      var lesStr = Array.isArray(lesData) ? lesData.join(", ") : (lesData || "");
+      if (data.perkembanganAnak.kegiatanLesLain) lesStr += (lesStr ? ", " : "") + data.perkembanganAnak.kegiatanLesLain;
+      setT('pr-kegiatanLes', lesStr);
+      setT('pr-pernahOperasi', formatBool(data.perkembanganAnak.pernahOperasi));
+      setT('pr-alergi', data.perkembanganAnak.alergi); setT('pr-bentukAlergi', data.perkembanganAnak.bentukAlergi);
+      setT('pr-makananAlergi', data.perkembanganAnak.makananAlergi);
+      setT('pr-jmlPindah', data.perkembanganAnak.jumlahPindah); setT('pr-lokPindah', data.perkembanganAnak.lokasiPindah);
+      setT('pr-lamaDitunggu', data.perkembanganAnak.lamaDitunggu); setT('pr-prefGuru', data.perkembanganAnak.preferensiGuru);
+      setT('pr-bantuanToilet', data.perkembanganAnak.bantuanToilet); setT('pr-temanTidur', data.perkembanganAnak.temanTidur);
+      setT('pr-pendampingBelajar', data.perkembanganAnak.pendampingBelajar); setT('pr-bantuanMakan', data.perkembanganAnak.bantuanMakan);
+      setT('pr-catatanKemandirian', data.perkembanganAnak.catatanKemandirian);
+    }
+
+    if (data.motivasi) {
+      setT('pr-alasanMasuk', data.motivasi.alasanMasuk); setT('pr-harapanPendidikan', data.motivasi.harapanPendidikan);
+      setT('pr-waktuPendampingan', data.motivasi.waktuPendampingan); setT('pr-kebiasaanAgama', data.motivasi.kebiasaanAgama);
+      setT('pr-sikapMenolak', data.motivasi.sikapMenolak); setT('pr-peranOrtu', data.motivasi.peranOrtu);
+      setT('pr-pengaruhDiRumah', data.motivasi.pengaruhSelainOrtu); setT('pr-kesiapanHadir', data.motivasi.kesiapanHadir);
+      setT('pr-saranKritik', data.motivasi.saranKritik);
+    }
+
+    var infaqPengembangan = data.infaqPengembangan || ""; var infaqSpp = data.infaqSpp || "";
+    var gabungPengembangan = (infaqPengembangan.toString().toLowerCase().includes("lebih") && data.infaqPengembanganLebih) ? data.infaqPengembanganLebih : infaqPengembangan;
+    var gabungSpp = (infaqSpp.toString().toLowerCase().includes("lebih") && data.infaqSppLebih) ? data.infaqSppLebih : infaqSpp;
+    setT('pr-infaqPengembangan', gabungPengembangan); setT('pr-infaqSarana', data.infaqSarana);
+    setT('pr-infaqSpp', gabungSpp); setT('pr-uangSeragam', data.uangSeragam);
+
+    let originalTitle = document.title;
+    document.title = data.nomorPendaftaran + " SPMB Al-Madinah Nogosari";
+    window.print();
+    document.title = originalTitle;
+  }
+
+  document.getElementById('f10_infaq_pengembangan_lebih').addEventListener('input', function() {
+    document.getElementById('dev_lebih').checked = true;
+  });
+  document.getElementById('f10_infaq_spp_lebih').addEventListener('input', function() {
+    document.getElementById('spp_lebih').checked = true;
+  });
+
+  async function cekDanIsiDataFormulir() {
+    var idAkun = currentWali ? currentWali.idAkun : null;
+    if (!idAkun) return;
+    const { data, error } = await sb.rpc('rpc_get_data_lengkap_by_akun', { p_id_akun: idAkun });
+    const loadResult = SupabaseUi.describeResult(error, data);
+    if (!loadResult.ok) { console.warn('Gagal memuat draft:', loadResult.message); return; }
+    if (data && data.success) { populateForm(data.data); } else { console.log('Pendaftar baru:', data && data.message); }
+  }
+
+  function setInputValue(idHTML, value) { var el = document.getElementById(idHTML); if (el) el.value = value || ""; }
+  function setRadioValue(nameHTML, value) {
+    if (!value) return;
+    var el = document.querySelector('input[name="' + nameHTML + '"][value="' + value + '"]');
+    if (el) el.checked = true;
+  }
+  function setCheckboxValues(nameHTML, valuesArray) {
+    if (!valuesArray) return;
+    var list = Array.isArray(valuesArray) ? valuesArray : String(valuesArray).split(',').map(s => s.trim());
+    var checkboxes = document.querySelectorAll('input[name="' + nameHTML + '"]');
+    checkboxes.forEach(function(cb) { if (list.includes(cb.value)) cb.checked = true; });
+  }
+
+  function populateForm(data) {
+    if (!data) return;
+    if (data.noPendaftaran) tampilkanNoPendaftaran(data.noPendaftaran);
+
+    setInputValue("f1_nama_lengkap", data.namaLengkap); setInputValue("f1_nama_panggilan", data.namaPanggilan);
+    setInputValue("f1_nik", data.nik); setInputValue("f1_no_kk", data.noKk); setInputValue("f1_jk", data.jenisKelamin);
+    setInputValue("f1_tempat_lahir", data.tempatLahir); setInputValue("f1_tgl_lahir", data.tanggalLahir);
+    setInputValue("f1_anak_ke", data.anakKe); setInputValue("f1_jml_saudara", data.jumlahSaudara);
+    setInputValue("f1_alamat", data.alamat); setInputValue("f1_rt_rw", data.rtRw); setInputValue("f1_kelurahan", data.kelurahan);
+    setInputValue("f1_kecamatan", data.kecamatan); setInputValue("f1_kabupaten", data.kabupaten); setInputValue("f1_kodepos", data.kodepos);
+    setInputValue("f1_jarak", data.jarakSekolah); setInputValue("f1_transportasi", data.modeTransportasi);
+    setInputValue("f1_tinggi", data.tinggiBadan); setInputValue("f1_berat", data.beratBadan);
+    setInputValue("f1_bahasa", data.bahasaSehariHari); setInputValue("f1_goldar", data.golonganDarah);
+    setInputValue("f1_penyakit", data.penyakit); setInputValue("f1_prestasi_sekolah", data.prestasiSekolah);
+    setInputValue("f1_prestasi_luar", data.prestasiLuar); setInputValue("f1_tempat_tinggal", data.bertempatTinggalPada);
+    setInputValue("f1_info_dari", data.mengetahuiSdDari);
+
+    if (data.kesejahteraan) { setInputValue("f2_jenis_kartu", data.kesejahteraan.jenis); setInputValue("f2_no_kartu", data.kesejahteraan.noKartu); }
+
+    if (data.ayah) {
+      setRadioValue("f3_status_hidup_ayah", data.ayah.statusHidup); setInputValue("f3_nama_ayah", data.ayah.namaLengkap);
+      setInputValue("f3_nik_ayah", data.ayah.nik); setInputValue("f3_tempat_lahir_ayah", data.ayah.tempatLahir);
+      setInputValue("f3_tgl_lahir_ayah", data.ayah.tanggalLahir); setInputValue("f3_pendidikan_ayah", data.ayah.pendidikan);
+      setInputValue("f3_pekerjaan_ayah", data.ayah.pekerjaan); setInputValue("f3_instansi_ayah", data.ayah.instansi);
+      setInputValue("f3_jabatan_ayah", data.ayah.jabatan); setInputValue("f3_alamat_instansi_ayah", data.ayah.alamatInstansi);
+      setInputValue("f3_no_hp_ayah", data.ayah.noHp); setInputValue("f3_jarak_kerja_ayah", data.ayah.jarakInstansi);
+      setInputValue("f3_penghasilan_ayah", data.ayah.penghasilan); setInputValue("f3_status_tinggal_ayah", data.ayah.statusTinggal);
+      setInputValue("f3_bahasa_ayah", data.ayah.bahasa); setInputValue("f3_baca_quran_ayah", data.ayah.bacaQuran);
+    }
+    if (data.ibu) {
+      setRadioValue("f4_status_hidup_ibu", data.ibu.statusHidup); setInputValue("f4_nama_ibu", data.ibu.namaLengkap);
+      setInputValue("f4_nik_ibu", data.ibu.nik); setInputValue("f4_tempat_lahir_ibu", data.ibu.tempatLahir);
+      setInputValue("f4_tgl_lahir_ibu", data.ibu.tanggalLahir); setInputValue("f4_pendidikan_ibu", data.ibu.pendidikan);
+      setInputValue("f4_pekerjaan_ibu", data.ibu.pekerjaan); setInputValue("f4_instansi_ibu", data.ibu.instansi);
+      setInputValue("f4_jabatan_ibu", data.ibu.jabatan); setInputValue("f4_alamat_instansi_ibu", data.ibu.alamatInstansi);
+      setInputValue("f4_no_hp_ibu", data.ibu.noHp); setInputValue("f4_jarak_kerja_ibu", data.ibu.jarakInstansi);
+      setInputValue("f4_penghasilan_ibu", data.ibu.penghasilan); setInputValue("f4_status_tinggal_ibu", data.ibu.statusTinggal);
+      setInputValue("f4_bahasa_ibu", data.ibu.bahasa); setInputValue("f4_baca_quran_ibu", data.ibu.bacaQuran);
+    }
+    if (data.wali) {
+      setInputValue("f5_nama_wali", data.wali.namaLengkap); setInputValue("f5_nik_wali", data.wali.nik);
+      setInputValue("f5_tempat_lahir", data.wali.tempatLahir); setInputValue("f5_tanggal_lahir", data.wali.tanggalLahir);
+      setInputValue("f5_pendidikan_wali", data.wali.pendidikan); setInputValue("f5_pekerjaan_wali", data.wali.pekerjaan);
+      setInputValue("f5_alamat_instansi", data.wali.alamatInstansi); setInputValue("f5_no_hp_wali", data.wali.noHp);
+      setInputValue("f5_alamat_tempat_tinggal", data.wali.alamatTinggal); setInputValue("f5_hubungan_wali", data.wali.hubungan);
+    }
+    if (data.saudara && Array.isArray(data.saudara) && data.saudara.length > 0) {
+      const wrapper = document.getElementById('saudara_wrapper');
+      wrapper.innerHTML = '';
+      data.saudara.forEach(function(s, idx) {
+        const n = idx + 1;
+        wrapper.insertAdjacentHTML('beforeend', `
+          <div class="saudara-row mb-3" id="saudara_${n}">
+            ${idx > 0 ? '<hr>' : ''}<h6 class="font-weight-bold text-success mb-2">Saudara ${n}</h6>
+            <div class="row">
+              <div class="col-md-4 form-group mb-2"><input type="text" class="form-control" name="nama_saudara[]" value="${(s.namaLengkap || '').replace(/"/g,'&quot;')}" placeholder="Nama Lengkap"></div>
+              <div class="col-md-3 form-group mb-2"><select class="form-control" name="jk_saudara[]"><option value="">-- Kelamin --</option><option value="L" ${s.jenisKelamin==='L'?'selected':''}>Laki-laki</option><option value="P" ${s.jenisKelamin==='P'?'selected':''}>Perempuan</option></select></div>
+              <div class="col-md-5 form-group mb-2"><input type="text" class="form-control" name="sekolah_saudara[]" value="${(s.sekolah || '').replace(/"/g,'&quot;')}" placeholder="Sekolah / Pekerjaan"></div>
+            </div>
+          </div>`);
+      });
+      countSaudara = data.saudara.length;
+    }
+    if (data.asalPendidikan) {
+      setInputValue("f7_masuk_sebagai", data.asalPendidikan.masukSebagai); setInputValue("f7_asal_anak", data.asalPendidikan.asalAnak);
+      setInputValue("f7_nama_tk", data.asalPendidikan.namaTk); setInputValue("f7_lama_belajar", data.asalPendidikan.lamaBelajar);
+      setInputValue("f7_pindahan_nama_sekolah", data.asalPendidikan.sekolahAsal); setInputValue("f7_pindahan_kecamatan", data.asalPendidikan.kecamatan);
+      setInputValue("f7_pindahan_kabkota", data.asalPendidikan.kabupaten); setInputValue("f7_pindahan_tanggal", data.asalPendidikan.tanggalPindah);
+      setInputValue("f7_pindahan_kelas", data.asalPendidikan.dariKelas); setInputValue("f7_pindahan_nisn", data.asalPendidikan.nisn);
+    }
+    if (data.perkembanganAnak) {
+      let p = data.perkembanganAnak;
+      setInputValue("a_umur_kandungan_bln", p.umurKandunganBln); setInputValue("a_umur_kandungan_hari", p.umurKandunganHari);
+      setInputValue("a_jenis_kelahiran", p.jenisKelahiran); setInputValue("a_kelahiran_alat_bantu", p.alatBantuKelahiran);
+      setInputValue("a_berat_lahir_kg", p.beratLahir); setInputValue("a_keterangan_kelahiran", p.ketKelahiran);
+      setCheckboxValues("b_riwayat_penyakit", p.riwayatPenyakit); setInputValue("b_riwayat_penyakit_lain", p.riwayatPenyakitLain);
+      let statusOperasi = p.pernahOperasi;
+      if (statusOperasi !== undefined && statusOperasi !== null && statusOperasi !== '') {
+        let val = (String(statusOperasi).toLowerCase() === "true") ? "true" : "false";
+        let radioElem = document.querySelector(`#b_pernah_operasi option[value="${val}"]`);
+        if (radioElem) document.getElementById('b_pernah_operasi').value = val;
+      }
+      setInputValue("b_penyakit_alergi", p.alergi); setInputValue("b_bentuk_alergi", p.bentukAlergi); setInputValue("b_makanan_alergi", p.makananAlergi);
+      setInputValue("c_pindah_domisili_jml", p.jumlahPindah); setInputValue("c_pindah_domisili_lok", p.lokasiPindah);
+      setInputValue("c_lama_ditunggu_tk", p.lamaDitunggu); setInputValue("c_preferensi_guru", p.preferensiGuru);
+      setInputValue("c_bantuan_toilet", p.bantuanToilet); setInputValue("c_teman_tidur", p.temanTidur);
+      setInputValue("c_pendamping_belajar", p.pendampingBelajar); setInputValue("c_bantuan_makan", p.bantuanMakan);
+      setCheckboxValues("c_kegiatan_ekskul", p.kegiatanLes); setInputValue("c_kegiatan_ekskul_lain", p.kegiatanLesLain);
+      setInputValue("c_catatan_kemandirian", p.catatanKemandirian);
+    }
+    if (data.motivasi) {
+      let m = data.motivasi;
+      setInputValue("q1_latar_belakang", m.alasanMasuk); setInputValue("q2_harapan_pendidikan", m.harapanPendidikan);
+      setInputValue("q3_waktu_pendidikan", m.waktuPendampingan); setInputValue("q4_kebiasaan_baik", m.kebiasaanAgama);
+      setInputValue("q5_sikap_menolak", m.sikapMenolak); setInputValue("q6_peran_ortu", m.peranOrtu);
+      setInputValue("q7_pengaruh_di_rumah", m.pengaruhSelainOrtu); setInputValue("q8_kesiapan_hadir", m.kesiapanHadir);
+      setInputValue("q9_saran_kritik", m.saranKritik);
+    }
+    if (data.infaqPengembangan != null) setRadioValue("f10_infaq_pengembangan", data.infaqPengembangan);
+    if (data.infaqPengembanganLebih != null) setInputValue("f10_infaq_pengembangan_lebih", data.infaqPengembanganLebih);
+    if (data.infaqSarana != null) setRadioValue("f10_infaq_sarana", data.infaqSarana);
+    if (data.infaqSpp != null) setRadioValue("f10_infaq_spp", data.infaqSpp);
+    if (data.infaqSppLebih != null) setInputValue("f10_infaq_spp_lebih", data.infaqSppLebih);
+    if (data.uangSeragam != null) setRadioValue("f10_uang_seragam", data.uangSeragam);
+  }
+
+  function escapeHtml(text) {
+    return String(text == null ? "" : text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  async function muatRekapAdmin() {
+    var tbody = document.getElementById('tabelRekapAdmin');
+    var lbl = document.getElementById('lblJumlahRekap');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Memuat data...</td></tr>';
+    if (lbl) lbl.innerText = "Memuat data...";
+
+    const { data: siswa, error } = await sb.from('data_diri_calon_murid')
+      .select('id_calon_murid,no_pendaftaran,nama_lengkap_siswa').order('no_pendaftaran');
+    if (error) {
+      const msg = SupabaseUi.formatSupabaseError(error, null);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">' + escapeHtml(msg) + '</td></tr>';
+      if (lbl) lbl.innerText = "Gagal memuat data (perlu login admin + kebijakan RLS)";
+      return;
+    }
+    const { data: ayahList, error: errAyah } = await sb.from('data_ayah').select('id_calon_murid,nama_lengkap');
+    const { data: tkList, error: errTk } = await sb.from('asal_pendidikan_murid').select('id_calon_murid,nama_tk,nama_sekolah_asal');
+    if (errAyah || errTk) {
+      const msg = SupabaseUi.formatSupabaseError(errAyah || errTk, null);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">' + escapeHtml(msg) + '</td></tr>';
+      if (lbl) lbl.innerText = "Gagal memuat data pendukung";
+      return;
+    }
+
+    var mapAyah = {}; (ayahList || []).forEach(a => { if (a.id_calon_murid) mapAyah[a.id_calon_murid] = a.nama_lengkap || ""; });
+    var mapTk = {}; (tkList || []).forEach(t => { if (t.id_calon_murid) mapTk[t.id_calon_murid] = t.nama_tk || t.nama_sekolah_asal || ""; });
+
+    if (lbl) lbl.innerText = (siswa || []).length + " data tersimpan";
+    if (!siswa || siswa.length === 0) {
+      if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Belum ada data pendaftar.</td></tr>';
+      document.getElementById('tabelCetakRekap').innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada data pendaftar.</td></tr>';
+      return;
+    }
+
+    var htmlLayar = "", htmlCetak = "";
+    siswa.forEach(function(item, idx) {
+      var no = idx + 1;
+      var noDaftar = escapeHtml(item.no_pendaftaran);
+      var namaSiswa = escapeHtml(item.nama_lengkap_siswa);
+      var namaAyah = escapeHtml(mapAyah[item.id_calon_murid] || "-");
+      var asalTk = escapeHtml(mapTk[item.id_calon_murid] || "-");
+      htmlLayar += "<tr><td>" + no + "</td><td>" + noDaftar + "</td><td>" + namaSiswa + "</td><td>" + namaAyah + "</td><td>" + asalTk + "</td>"
+        + "<td class='no-print'><button type='button' class='btn btn-sm btn-outline-success font-weight-bold' data-id='" + escapeHtml(item.id_calon_murid || "") + "' data-no='" + noDaftar + "' onclick='bukaCetakFormulirAdmin(this)'>Cetak Formulir</button></td></tr>";
+      htmlCetak += "<tr><td style='text-align:center;'>" + no + "</td><td>" + noDaftar + "</td><td>" + namaSiswa + "</td><td>" + namaAyah + "</td><td>" + asalTk + "</td></tr>";
+    });
+    if (tbody) tbody.innerHTML = htmlLayar;
+    document.getElementById('tabelCetakRekap').innerHTML = htmlCetak;
+  }
+
+  async function bukaCetakFormulirAdmin(btn) {
+    var id = btn.getAttribute("data-id") || null;
+    var no = btn.getAttribute("data-no") || null;
+    const { data, error } = await sb.rpc('rpc_get_data_lengkap_admin', { p_id_calon_murid: id, p_no_pendaftaran: no });
+    const loadAdmin = SupabaseUi.describeResult(error, data);
+    if (!loadAdmin.ok) {
+      alert('Gagal memuat data: ' + loadAdmin.message);
+      return;
+    }
+    cetakFormulir(data.data);
+  }
+
+  function cetakRekapAdmin() {
+    var tgl = document.getElementById('rekap-tanggal-cetak');
+    if (tgl) { var now = new Date(); tgl.innerText = "Dicetak: " + now.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); }
+    document.body.classList.add('print-rekap');
+    window.print();
+    setTimeout(function() { document.body.classList.remove('print-rekap'); }, 500);
+  }
+</script>
+</body>
+</html>

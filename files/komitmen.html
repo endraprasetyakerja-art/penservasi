@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surat Komitmen Orang Tua/Wali - Al-Madinah Nogosari</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<style>
+  body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  .hero-banner { background: linear-gradient(135deg, #0f766e, #14b8a6); color: white; border-radius: 12px; padding: 26px 20px; }
+  .card-custom { border-radius: 12px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .hidden { display: none !important; }
+  #sigCanvas { touch-action: none; width: 100%; height: 180px; border: 2px dashed #94a3b8; border-radius: 10px; background: #fff; cursor: crosshair; display: block; }
+  #suratCetak { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; color: #000; background: #fff; padding: 10px; }
+  #suratCetak h4 { text-align: center; font-weight: 700; text-decoration: underline; margin-bottom: 18px; }
+  #suratCetak table td { padding: 3px 6px; vertical-align: top; }
+  #suratCetak .poin { margin-bottom: 8px; }
+  #tandaTanganPreview {
+    display: block; margin: 8px auto 4px; max-width: 260px; max-height: 120px;
+    height: auto; border-bottom: 1px solid #333; object-fit: contain;
+  }
+  body.mode-cetak-surat { background: #fff; }
+  #suratCetak.surat-terbuka { display: block !important; }
+  .combo-dropdown {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
+    max-height: 240px; overflow-y: auto; background: #fff; border: 1px solid #cbd5e1;
+    border-radius: 0 0 8px 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  }
+  .combo-dropdown .combo-item {
+    padding: 10px 12px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f1f5f9;
+  }
+  .combo-dropdown .combo-item:hover, .combo-dropdown .combo-item.active { background: #ecfdf5; }
+  .combo-dropdown .combo-item small { color: #64748b; display: block; }
+  .penandatangan-group .btn { margin-right: 6px; margin-bottom: 6px; }
+  @media print {
+    html, body {
+      margin: 0 !important; padding: 0 !important;
+      background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .no-print, #formArea, .navbar, .hero-banner { display: none !important; }
+    #hasilArea {
+      display: block !important; max-width: none !important; width: 100% !important;
+      margin: 0 !important; padding: 0 !important;
+    }
+    #kartuHasil { display: none !important; }
+    #suratCetak {
+      display: block !important; visibility: visible !important;
+      position: relative !important; width: 100% !important; max-width: none !important;
+      margin: 0 !important; padding: 1.5cm 1.8cm !important;
+      box-shadow: none !important; color: #000 !important;
+    }
+    #suratCetak img#tandaTanganPreview {
+      visibility: visible !important; max-width: 280px !important; max-height: 130px !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container py-4 no-print" style="max-width: 650px;" id="formArea">
+  <div class="hero-banner text-center mb-4">
+    <h4 class="font-weight-bold mb-1">Surat Komitmen Orang Tua/Wali</h4>
+    <p class="mb-0">SDIT Al-Madinah Nogosari</p>
+  </div>
+
+  <div class="card card-custom p-4 mb-3">
+    <div id="statusKomitmenLoad" style="display:none;" role="status"></div>
+
+    <h6 class="font-weight-bold text-success mb-3">Pilih Calon Murid (SPMB)</h6>
+    <div class="form-group position-relative" id="wrapComboPendaftaran">
+      <label class="font-weight-bold">No. Pendaftaran SPMB <span class="text-muted font-weight-normal">(ketik untuk memfilter)</span></label>
+      <input type="text" id="k_pendaftaran_cari" class="form-control" placeholder="Contoh: SD-2027-001 atau nama siswa..." autocomplete="off">
+      <input type="hidden" id="k_no_pendaftaran">
+      <div id="k_pendaftaran_dropdown" class="combo-dropdown" role="listbox"></div>
+      <p class="text-muted small mt-2 mb-0">Data dari <code>data_diri_calon_murid</code>. Field kosong tetap bisa diisi manual.</p>
+    </div>
+
+    <h6 class="font-weight-bold text-success mb-3 mt-4">Data Calon Siswa</h6>
+    <div class="form-group">
+      <label class="font-weight-bold">Nama Calon Siswa</label>
+      <input type="text" id="k_nama_siswa" class="form-control" required>
+    </div>
+    <div class="row">
+      <div class="col-md-7 form-group">
+        <label class="font-weight-bold">Tempat Lahir</label>
+        <input type="text" id="k_tempat_lahir" class="form-control">
+      </div>
+      <div class="col-md-5 form-group">
+        <label class="font-weight-bold">Tanggal Lahir</label>
+        <input type="date" id="k_tanggal_lahir" class="form-control">
+      </div>
+    </div>
+
+    <h6 class="font-weight-bold text-success mb-3 mt-4">Data Orang Tua / Penandatangan</h6>
+    <div class="form-group penandatangan-group">
+      <label class="font-weight-bold d-block">Sapaan penandatangan</label>
+      <button type="button" class="btn btn-outline-success btn-sm btn-penandatangan" data-role="Bapak">Bapak</button>
+      <button type="button" class="btn btn-outline-success btn-sm btn-penandatangan" data-role="Ibu">Ibu</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm btn-penandatangan" data-role="Wali">Wali / lainnya</button>
+      <p class="text-muted small mb-0 mt-1">Pilih Bapak/Ibu untuk mengisi nama dari data ayah/ibu SPMB (bisa diedit).</p>
+    </div>
+    <div class="form-group">
+      <label class="font-weight-bold">Nama Orang Tua/Wali</label>
+      <input type="text" id="k_nama_ortu" class="form-control" placeholder="Nama lengkap penandatangan" required>
+    </div>
+    <div class="form-group">
+      <label class="font-weight-bold">Alamat (sesuai KK/domisili)</label>
+      <textarea id="k_alamat" class="form-control" rows="2"></textarea>
+    </div>
+    <div class="row">
+      <div class="col-md-6 form-group">
+        <label class="font-weight-bold">No. HP / WhatsApp</label>
+        <input type="text" id="k_no_hp" class="form-control" placeholder="08xxxxxxxxxx">
+      </div>
+      <div class="col-md-6 form-group">
+        <label class="font-weight-bold">Hubungan dengan Calon Siswa</label>
+        <select id="k_hubungan" class="form-control">
+          <option value="Ayah">Ayah</option>
+          <option value="Ibu">Ibu</option>
+          <option value="Wali">Wali</option>
+        </select>
+      </div>
+    </div>
+
+    <h6 class="font-weight-bold text-success mb-3 mt-3">Pernyataan Komitmen</h6>
+    <div class="border rounded p-3 bg-light" style="font-size: 13.5px;">
+      <p>Dengan ini menyatakan berkomitmen penuh untuk mendukung proses pendidikan anak selama bersekolah di Sekolah Dasar Islam Terpadu Al Madinah Nogosari, dengan poin-poin berikut:</p>
+      <ol class="mb-0 pl-3">
+        <li class="mb-2"><strong>Kehadiran & Kesiapan Belajar:</strong> Menyiapkan anak hadir tepat waktu, menjaga kesehatan, serta memastikan kelengkapan perlengkapan belajar.</li>
+        <li class="mb-2"><strong>Pendampingan di Rumah:</strong> Mendampingi anak mengerjakan tugas, membiasakan belajar mandiri, dan memantau kesiapan evaluasi/ujian.</li>
+        <li class="mb-2"><strong>Tata Tertib & Budaya Sekolah:</strong> Mematuhi peraturan, kebijakan seragam, serta ketentuan pelaksanaan konsumsi yang berlaku di sekolah.</li>
+        <li class="mb-2"><strong>Komunikasi & Kemitraan:</strong> Menjalin komunikasi aktif dengan wali kelas/guru, menghadiri pertemuan wali murid maupun program parenting, serta bekerja sama menyelesaikan kendala akademik atau perilaku anak.</li>
+        <li class="mb-2"><strong>Administrasi Keuangan:</strong> Memenuhi kewajiban biaya pendidikan (uang pangkal/SPP/Buku/kegiatan wajib) sesuai jadwal dan ketentuan yang disepakati bersama pihak sekolah, serta mengomunikasikan sejak dini jika terjadi kendala finansial.</li>
+        <li class="mb-0"><strong>Kebenaran Data & Keputusan Seleksi:</strong> Menjamin seluruh berkas pendaftaran benar adanya dan menghormati mekanisme/keputusan penerimaan siswa baru.</li>
+      </ol>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-md-6 form-group">
+        <label class="font-weight-bold">Kota/Kabupaten</label>
+        <input type="text" id="k_kota" class="form-control" placeholder="Contoh: Boyolali">
+      </div>
+      <div class="col-md-6 form-group">
+        <label class="font-weight-bold">Tanggal</label>
+        <input type="date" id="k_tanggal_ttd" class="form-control">
+      </div>
+    </div>
+
+    <h6 class="font-weight-bold text-success mb-2 mt-3">Tanda Tangan</h6>
+    <p class="text-muted small mb-2">Gunakan jari (di HP/tablet) atau mouse (di PC) untuk menandatangani di kotak berikut.</p>
+    <canvas id="sigCanvas"></canvas>
+    <div class="d-flex justify-content-end mt-2">
+      <button type="button" class="btn btn-outline-secondary btn-sm" onclick="bersihkanTtd()">Hapus & Ulangi</button>
+    </div>
+
+    <button type="button" id="btnSimpanKomitmen" class="btn btn-success btn-block font-weight-bold py-2 mt-4" onclick="simpanKomitmen()">Simpan & Tampilkan Surat</button>
+    <div id="statusKomitmen" class="mt-2" style="display:none;"></div>
+    <a href="index.html" class="btn btn-link btn-block mt-2 text-secondary">← Kembali ke Beranda Sekolah</a>
+  </div>
+</div>
+
+<!-- SURAT HASIL (muncul & bisa dicetak setelah disimpan) -->
+<div class="container py-4" style="max-width: 700px;" id="hasilArea">
+  <div class="card card-custom p-4 mb-3 no-print" id="kartuHasil" style="display:none;">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6 class="font-weight-bold mb-0 text-success">Surat berhasil disimpan</h6>
+      <div class="text-right">
+        <button type="button" class="btn btn-outline-secondary btn-sm mb-1" onclick="isiLagi()">Isi Baru</button>
+        <button type="button" class="btn btn-success btn-sm font-weight-bold mb-1" onclick="cetakAtauSimpanPdf()">Cetak / Simpan PDF</button>
+        <p class="text-muted small mb-0">Di dialog cetak, pilih <strong>Simpan sebagai PDF</strong> (Chrome/Edge) atau <strong>PDF</strong> (Safari).</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="suratCetak" class="hidden">
+    <h4>SURAT PERNYATAAN KOMITMEN ORANG TUA/WALI MURID</h4>
+    <p>Yang bertanda tangan di bawah ini:</p>
+    <table width="100%">
+      <tr><td width="35%">Nama Orang Tua/Wali</td><td width="2%">:</td><td id="s_nama_ortu"></td></tr>
+      <tr><td>Alamat</td><td>:</td><td id="s_alamat"></td></tr>
+      <tr><td>No. HP / WhatsApp</td><td>:</td><td id="s_no_hp"></td></tr>
+      <tr><td>Hubungan dengan Calon Siswa</td><td>:</td><td id="s_hubungan"></td></tr>
+    </table>
+    <p class="mt-3">Selaku orang tua/wali dari calon peserta didik:</p>
+    <table width="100%">
+      <tr><td width="35%">Nama Calon Siswa</td><td width="2%">:</td><td id="s_nama_siswa"></td></tr>
+      <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td id="s_ttl_siswa"></td></tr>
+      <tr id="baris_no_daftar" class="hidden"><td>No. Pendaftaran SPMB</td><td>:</td><td id="s_no_pendaftaran"></td></tr>
+    </table>
+
+    <p class="mt-3">Dengan ini menyatakan berkomitmen penuh untuk mendukung proses pendidikan anak selama bersekolah di Sekolah Dasar Islam Terpadu Al Madinah Nogosari, dengan poin-poin berikut:</p>
+    <ol>
+      <li class="poin"><strong>Kehadiran & Kesiapan Belajar:</strong> Menyiapkan anak hadir tepat waktu, menjaga kesehatan, serta memastikan kelengkapan perlengkapan belajar.</li>
+      <li class="poin"><strong>Pendampingan di Rumah:</strong> Mendampingi anak mengerjakan tugas, membiasakan belajar mandiri, dan memantau kesiapan evaluasi/ujian.</li>
+      <li class="poin"><strong>Tata Tertib & Budaya Sekolah:</strong> Mematuhi peraturan, kebijakan seragam, serta ketentuan pelaksanaan konsumsi yang berlaku di sekolah.</li>
+      <li class="poin"><strong>Komunikasi & Kemitraan:</strong> Menjalin komunikasi aktif dengan wali kelas/guru, menghadiri pertemuan wali murid maupun program parenting, serta bekerja sama menyelesaikan kendala akademik atau perilaku anak.</li>
+      <li class="poin"><strong>Administrasi Keuangan:</strong> Memenuhi kewajiban biaya pendidikan (uang pangkal/SPP/Buku/kegiatan wajib) sesuai jadwal dan ketentuan yang disepakati bersama pihak sekolah, serta mengomunikasikan sejak dini jika terjadi kendala finansial.</li>
+      <li class="poin"><strong>Kebenaran Data & Keputusan Seleksi:</strong> Menjamin seluruh berkas pendaftaran benar adanya dan menghormati mekanisme/keputusan penerimaan siswa baru.</li>
+    </ol>
+    <p>Demikian surat pernyataan komitmen ini saya buat dengan sadar, tanpa paksaan, untuk digunakan sebagaimana mestinya.</p>
+
+    <table width="100%" style="margin-top: 20px;">
+      <tr>
+        <td width="50%"></td>
+        <td width="50%" style="text-align:center;">
+          <span id="s_kota_tanggal"></span><br>
+          <img id="tandaTanganPreview" src="" alt="Tanda tangan">
+          <br>( <span id="s_nama_ttd" style="font-weight:bold;"></span> )
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-errors.js"></script>
+<script src="js/supabase-rpc.js"></script>
+<script src="js/calon-murid.js"></script>
+<script>
+  const sb = getSupabaseClient();
+  const statusLoadEl = document.getElementById('statusKomitmenLoad');
+  let calonList = [];
+  let komitmenDetailCache = null;
+  let penandatanganTerpilih = '';
+
+  // Default tanggal hari ini
+  document.getElementById('k_tanggal_ttd').value = new Date().toISOString().slice(0, 10);
+
+  // ---------- SIGNATURE PAD (mouse + touch, pakai Pointer Events) ----------
+  const canvas = document.getElementById('sigCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, hasSignature = false, lastX = 0, lastY = 0;
+
+  function resizeCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const imgBefore = hasSignature ? canvas.toDataURL() : null;
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#111827';
+    if (imgBefore) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = imgBefore;
+    }
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function posFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+  function startDraw(e) {
+    drawing = true; hasSignature = true;
+    const p = posFromEvent(e); lastX = p.x; lastY = p.y;
+    canvas.setPointerCapture(e.pointerId);
+  }
+  function moveDraw(e) {
+    if (!drawing) return;
+    const p = posFromEvent(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  }
+  function endDraw() { drawing = false; }
+
+  canvas.addEventListener('pointerdown', startDraw);
+  canvas.addEventListener('pointermove', moveDraw);
+  canvas.addEventListener('pointerup', endDraw);
+  canvas.addEventListener('pointerleave', endDraw);
+  canvas.addEventListener('pointercancel', endDraw);
+
+  function bersihkanTtd() {
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    hasSignature = false;
+  }
+
+  function getVal(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  function getNoPendaftaranUntukSimpan() {
+    const hidden = getVal('k_no_pendaftaran');
+    if (hidden) return hidden;
+    const cari = getVal('k_pendaftaran_cari');
+    const row = CalonMurid.findByNo(calonList, cari);
+    return row ? CalonMurid.bersih(row.no_pendaftaran) : cari;
+  }
+
+  function formatTanggalIndo(v) {
+    if (!v) return '';
+    const d = new Date(v + 'T00:00:00');
+    if (isNaN(d)) return v;
+    const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    return d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function tampilStatus(pesan, tipe) {
+    SupabaseUi.setInlineStatus(document.getElementById('statusKomitmen'), pesan, tipe === 'err' ? 'error' : 'success');
+  }
+
+  function tutupDropdown() {
+    document.getElementById('k_pendaftaran_dropdown').style.display = 'none';
+  }
+
+  function renderDropdown(filterText) {
+    const box = document.getElementById('k_pendaftaran_dropdown');
+    const filtered = CalonMurid.filterCalonList(calonList, filterText).slice(0, 50);
+    if (!filtered.length) {
+      box.innerHTML = '<div class="combo-item text-muted">Tidak ada hasil. Ketik no/nama atau isi manual tanpa memilih.</div>';
+      box.style.display = 'block';
+      return;
+    }
+    box.innerHTML = filtered.map(function (row) {
+      const no = CalonMurid.bersih(row.no_pendaftaran);
+      const nama = CalonMurid.bersih(row.nama_lengkap_siswa);
+      return '<div class="combo-item" role="option" data-no="' + no.replace(/"/g, '&quot;') + '">' +
+        no + '<small>' + nama + '</small></div>';
+    }).join('');
+    box.style.display = 'block';
+    box.querySelectorAll('.combo-item[data-no]').forEach(function (el) {
+      el.addEventListener('click', function () { pilihCalonMurid(el.getAttribute('data-no')); });
+    });
+  }
+
+  async function pilihCalonMurid(noPendaftaran) {
+    const no = CalonMurid.bersih(noPendaftaran);
+    const row = CalonMurid.findByNo(calonList, no);
+    document.getElementById('k_no_pendaftaran').value = no;
+    document.getElementById('k_pendaftaran_cari').value = row ? CalonMurid.labelPendaftaran(row) : no;
+    tutupDropdown();
+
+    SupabaseUi.setInlineStatus(statusLoadEl, 'Memuat detail calon murid...', 'info');
+    const detailRes = await CalonMurid.loadKomitmenDetail(sb, no);
+    if (!detailRes.ok) {
+      SupabaseUi.setInlineStatus(statusLoadEl, detailRes.message, 'error');
+      if (row) {
+        CalonMurid.fillIfEmpty('k_nama_siswa', row.nama_lengkap_siswa);
+        CalonMurid.fillIfEmpty('k_tempat_lahir', row.tempat_lahir_siswa);
+        CalonMurid.fillIfEmpty('k_tanggal_lahir', CalonMurid.formatDateInput(row.tanggal_lahir_siswa));
+      }
+      return;
+    }
+    komitmenDetailCache = detailRes.data;
+    CalonMurid.applyKomitmenAutofill(komitmenDetailCache, { onlyEmpty: true });
+    if (penandatanganTerpilih) {
+      terapkanPenandatangan(penandatanganTerpilih, false);
+    }
+    SupabaseUi.setInlineStatus(statusLoadEl, 'Data SPMB dimuat. Silakan lengkapi kolom yang masih kosong.', 'success');
+  }
+
+  function terapkanPenandatangan(role, hanyaKosong) {
+    penandatanganTerpilih = role;
+    document.querySelectorAll('.btn-penandatangan').forEach(function (btn) {
+      const aktif = btn.getAttribute('data-role') === role;
+      btn.classList.toggle('btn-success', aktif);
+      btn.classList.toggle('btn-outline-success', !aktif && role !== 'Wali');
+      btn.classList.toggle('btn-secondary', aktif && role === 'Wali');
+      btn.classList.toggle('btn-outline-secondary', !aktif && role === 'Wali');
+    });
+    if (!komitmenDetailCache) return;
+    CalonMurid.applyKomitmenAutofill(komitmenDetailCache, {
+      onlyEmpty: !!hanyaKosong,
+      penandatangan: role === 'Wali' ? 'Wali' : role,
+    });
+  }
+
+  async function muatDaftarCalon() {
+    SupabaseUi.setInlineStatus(statusLoadEl, 'Memuat daftar calon murid...', 'info');
+    const loaded = await CalonMurid.loadCalonMuridList(sb, statusLoadEl);
+    if (!loaded.ok) return;
+    calonList = loaded.list;
+    SupabaseUi.setInlineStatus(
+      statusLoadEl,
+      calonList.length
+        ? calonList.length + ' calon murid siap dipilih.'
+        : 'Belum ada data no_pendaftaran. Anda tetap bisa isi form manual.',
+      calonList.length ? 'success' : 'info'
+    );
+  }
+
+  document.getElementById('k_pendaftaran_cari').addEventListener('input', function (e) {
+    document.getElementById('k_no_pendaftaran').value = '';
+    komitmenDetailCache = null;
+    renderDropdown(e.target.value);
+  });
+  document.getElementById('k_pendaftaran_cari').addEventListener('focus', function (e) {
+    renderDropdown(e.target.value);
+  });
+  document.getElementById('k_pendaftaran_cari').addEventListener('blur', function (e) {
+    setTimeout(function () {
+      const no = CalonMurid.bersih(document.getElementById('k_no_pendaftaran').value);
+      if (no) return;
+      const row = CalonMurid.findByNo(calonList, e.target.value) ||
+        calonList.find(function (r) { return CalonMurid.labelPendaftaran(r).toLowerCase() === e.target.value.trim().toLowerCase(); });
+      if (row) pilihCalonMurid(row.no_pendaftaran);
+    }, 200);
+  });
+  document.addEventListener('click', function (e) {
+    if (!document.getElementById('wrapComboPendaftaran').contains(e.target)) tutupDropdown();
+  });
+  document.querySelectorAll('.btn-penandatangan').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      terapkanPenandatangan(btn.getAttribute('data-role'), false);
+    });
+  });
+
+  async function simpanKomitmen() {
+    const namaOrtu = getVal('k_nama_ortu');
+    const namaSiswa = getVal('k_nama_siswa');
+
+    if (!namaOrtu || !namaSiswa) {
+      tampilStatus('Nama Orang Tua/Wali dan Nama Calon Siswa wajib diisi.', 'err');
+      return;
+    }
+    if (!hasSignature) {
+      tampilStatus('Mohon bubuhkan tanda tangan terlebih dahulu di kotak yang disediakan.', 'err');
+      return;
+    }
+
+    const signatureBase64 = canvas.toDataURL('image/png');
+
+    const btn = document.getElementById('btnSimpanKomitmen');
+    btn.disabled = true; btn.innerText = 'Menyimpan...';
+
+    // Kunci camelCase harus selaras dengan rpc_simpan_komitmen(p_payload jsonb) di supabase_setup_spmb_komitmen.sql
+    const payload = {
+      namaOrtu: namaOrtu,
+      namaSiswa: namaSiswa,
+      alamat: getVal('k_alamat') || null,
+      noHp: getVal('k_no_hp') || null,
+      hubungan: getVal('k_hubungan') || 'Wali',
+      tempatLahirSiswa: getVal('k_tempat_lahir') || null,
+      tanggalLahirSiswa: getVal('k_tanggal_lahir') || null,
+      noPendaftaran: getNoPendaftaranUntukSimpan() || null,
+      kota: getVal('k_kota') || null,
+      tanggalTtd: getVal('k_tanggal_ttd') || null,
+      signatureBase64: signatureBase64
+    };
+
+    const { data, error } = await SupabaseRpc.callRpc(sb, 'rpc_simpan_komitmen', { p_payload: payload });
+    btn.disabled = false; btn.innerText = 'Simpan & Tampilkan Surat';
+
+    if (error) {
+      tampilStatus('Gagal menyimpan: ' + error.message, 'err');
+      return;
+    }
+    const saved = SupabaseUi.describeResult(null, data);
+    if (!saved.ok) {
+      tampilStatus('Gagal menyimpan: ' + saved.message, 'err');
+      return;
+    }
+
+    tampilStatus('Surat komitmen berhasil disimpan.', 'ok');
+    tampilkanSurat(payload);
+  }
+
+  function cetakAtauSimpanPdf() {
+    const surat = document.getElementById('suratCetak');
+    if (!surat || surat.classList.contains('hidden')) {
+      alert('Surat belum ditampilkan. Simpan formulir terlebih dahulu.');
+      return;
+    }
+    const img = document.getElementById('tandaTanganPreview');
+    const judulAsal = document.title;
+    const no = payloadSuratTerakhir && payloadSuratTerakhir.noPendaftaran
+      ? String(payloadSuratTerakhir.noPendaftaran).replace(/[^\w\-]+/g, '_')
+      : 'komitmen';
+    document.title = 'Surat_Komitmen_' + no + '_SDIT_AlMadinah';
+    document.body.classList.add('mode-cetak-surat');
+
+    function jalankanCetak() {
+      window.print();
+      setTimeout(function () {
+        document.title = judulAsal;
+        document.body.classList.remove('mode-cetak-surat');
+      }, 600);
+    }
+
+    if (img && img.src && !img.complete) {
+      img.onload = jalankanCetak;
+      img.onerror = jalankanCetak;
+    } else {
+      jalankanCetak();
+    }
+  }
+
+  let payloadSuratTerakhir = null;
+
+  function tampilkanSurat(payload) {
+    payloadSuratTerakhir = payload;
+    document.getElementById('s_nama_ortu').innerText = payload.namaOrtu || '-';
+    document.getElementById('s_alamat').innerText = payload.alamat || '-';
+    document.getElementById('s_no_hp').innerText = payload.noHp || '-';
+    document.getElementById('s_hubungan').innerText = payload.hubungan || '-';
+    document.getElementById('s_nama_siswa').innerText = payload.namaSiswa || '-';
+    document.getElementById('s_ttl_siswa').innerText =
+      (payload.tempatLahirSiswa || '-') + ', ' + (formatTanggalIndo(payload.tanggalLahirSiswa) || '-');
+    document.getElementById('s_kota_tanggal').innerText =
+      (payload.kota || '.....................') + ', ' + (formatTanggalIndo(payload.tanggalTtd) || '.....................');
+    document.getElementById('s_nama_ttd').innerText = payload.namaOrtu || '-';
+    const imgTtd = document.getElementById('tandaTanganPreview');
+    imgTtd.src = payload.signatureBase64 || '';
+    imgTtd.alt = 'Tanda tangan ' + (payload.namaOrtu || '');
+
+    const barisNo = document.getElementById('baris_no_daftar');
+    const noDaftar = payload.noPendaftaran ? String(payload.noPendaftaran).trim() : '';
+    if (noDaftar) {
+      document.getElementById('s_no_pendaftaran').innerText = noDaftar;
+      barisNo.classList.remove('hidden');
+    } else {
+      barisNo.classList.add('hidden');
+    }
+
+    document.getElementById('formArea').classList.add('hidden');
+    document.getElementById('kartuHasil').style.display = 'block';
+    const surat = document.getElementById('suratCetak');
+    surat.classList.remove('hidden');
+    surat.classList.add('surat-terbuka');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function isiLagi() {
+    document.getElementById('formArea').classList.remove('hidden');
+    document.getElementById('kartuHasil').style.display = 'none';
+    document.getElementById('suratCetak').classList.add('hidden');
+    document.getElementById('suratCetak').classList.remove('surat-terbuka');
+    payloadSuratTerakhir = null;
+    document.getElementById('statusKomitmen').style.display = 'none';
+    bersihkanTtd();
+    komitmenDetailCache = null;
+    penandatanganTerpilih = '';
+    document.getElementById('k_pendaftaran_cari').value = '';
+    document.getElementById('k_no_pendaftaran').value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  muatDaftarCalon();
+</script>
+</body>
+</html>

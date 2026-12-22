@@ -1,0 +1,9 @@
+{
+  "name": "spmb-almadinah-portal",
+  "private": true,
+  "description": "Server statis lokal untuk portal SPMB & Observasi SDIT Al-Madinah Nogosari",
+  "scripts": {
+    "dev": "npx --yes serve@14 files -l 3000",
+    "start": "npm run dev"
+  }
+}
